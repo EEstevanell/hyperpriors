@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Editors
+.idea/
+.vscode/
+
+# Run output (see README: .hypergoal/runs/<run-id>/)
+.hypergoal/
+
+# Run logs extracted from data/runs/*.tar.zst
+data/runs/classical/
+data/runs/finetuning/
+data/runs/combined/

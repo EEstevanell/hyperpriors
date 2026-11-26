@@ -108,7 +108,7 @@ an older top-k and recovery contract and fail here as they do in the source repo
 ```bibtex
 @unpublished{hyperpriors,
   title  = {Hyperpriors: Combining LLM knowledge with search evidence in AutoML for text classification},
-  author = {Estevanell-Valladares, Ernesto Luis and Gutierrez, Yoan and Montoyo, Andr{\'e}s and Almeida Cruz, Yudivi{\'a}n and Mitkov, Ruslan},
+  author = {Estevanell-Valladares, Ernesto Luis and Guti{\'e}rrez, Yoan and Montoyo, Andr{\'e}s and Almeida-Cruz, Yudivi{\'a}n and Mitkov, Ruslan},
   note   = {Under review},
   year   = {2026}
 }
