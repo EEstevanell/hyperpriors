@@ -1,0 +1,242 @@
+{
+  "schema_version": "hyperpriors.runtime.action_ontology.v1",
+  "actions": {
+    "PreferCategorical": {
+      "description": "Increase relative sampling preference for one categorical decision.",
+      "required_fields": [
+        "type",
+        "target",
+        "option_label",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "field_types": {
+        "type": "string",
+        "target": "string",
+        "option_label": "string|null",
+        "strength": "weak | moderate | strong",
+        "confidence": "number",
+        "rationale": "string"
+      },
+      "field_descriptions": {
+        "type": "Always 'PreferCategorical'.",
+        "target": "The decision target handle from the active surface.",
+        "option_label": "The option label to prefer for the referenced target.",
+        "strength": "Semantic intervention intensity: weak (≈1.5× odds), moderate (≈3×), strong (≈6×). Runtime owns the numerical realization.",
+        "confidence": "Recommendation confidence in [0.0, 1.0]. Audit-only in v1: it reflects evidence strength and uncertainty, not runtime effect size.",
+        "rationale": "Brief evidence-grounded explanation."
+      },
+      "example": {
+        "type": "PreferCategorical",
+        "target": "<categorical_target_handle>",
+        "option_label": "<preferred_option_label>",
+        "strength": "moderate",
+        "confidence": 0.75,
+        "rationale": "Consistent positive outcomes with this option across recent generations."
+      }
+    },
+    "AvoidCategorical": {
+      "description": "Decrease relative sampling preference for one categorical decision.",
+      "required_fields": [
+        "type",
+        "target",
+        "option_label",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "field_types": {
+        "type": "string",
+        "target": "string",
+        "option_label": "string|null",
+        "strength": "weak | moderate | strong",
+        "confidence": "number",
+        "rationale": "string"
+      },
+      "field_descriptions": {
+        "type": "Always 'AvoidCategorical'.",
+        "target": "The decision target handle from the active surface.",
+        "option_label": "The option label to deprioritize for the referenced target.",
+        "strength": "Semantic intervention intensity: weak (≈1/1.5 odds), moderate (≈1/3), strong (≈1/6). Runtime owns the numerical realization.",
+        "confidence": "Recommendation confidence in [0.0, 1.0]. Audit-only in v1: it reflects evidence strength and uncertainty, not runtime effect size.",
+        "rationale": "Brief evidence-grounded explanation."
+      },
+      "example": {
+        "type": "AvoidCategorical",
+        "target": "<categorical_target_handle>",
+        "option_label": "<avoided_option_label>",
+        "strength": "weak",
+        "confidence": 0.60,
+        "rationale": "Repeated feasibility failures with this option suggest avoiding it this generation."
+      }
+    },
+    "SetNumericPrior": {
+      "description": "Bias the sampling distribution of a numeric hyperparameter toward a target region without hard-restricting it.",
+      "required_fields": [
+        "type",
+        "target",
+        "mean",
+        "dev",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "field_types": {
+        "type": "string",
+        "target": "string",
+        "mean": "number",
+        "dev": "number",
+        "strength": "weak | moderate | strong",
+        "confidence": "number",
+        "rationale": "string"
+      },
+      "field_descriptions": {
+        "type": "Always 'SetNumericPrior'.",
+        "target": "The numeric parameter target handle from the active surface.",
+        "mean": "Center value the search should gravitate toward.",
+        "dev": "Spread around the mean. Larger dev means wider exploration.",
+        "strength": "Semantic blend intensity: weak blends lightly, strong blends heavily toward this prior.",
+        "confidence": "Recommendation confidence in [0.0, 1.0]. Audit-only in v1: it reflects evidence strength and uncertainty, not runtime effect size.",
+        "rationale": "Brief evidence-grounded explanation."
+      },
+      "example": {
+        "type": "SetNumericPrior",
+        "target": "LogisticRegression_C",
+        "mean": 1.0,
+        "dev": 0.2,
+        "strength": "moderate",
+        "confidence": 0.77,
+        "rationale": "Regularization near 1.0 balances bias and variance for this dataset size."
+      }
+    },
+    "ClampNumeric": {
+      "description": "Hard-restrict a numeric hyperparameter to a bounded interval. Values outside the interval must never be sampled.",
+      "required_fields": [
+        "type",
+        "target",
+        "lo",
+        "hi",
+        "confidence",
+        "rationale"
+      ],
+      "field_types": {
+        "type": "string",
+        "target": "string",
+        "lo": "number",
+        "hi": "number",
+        "confidence": "number",
+        "rationale": "string"
+      },
+      "field_descriptions": {
+        "type": "Always 'ClampNumeric'.",
+        "target": "The numeric parameter target handle from the active surface.",
+        "lo": "Inclusive lower bound for legal sampling.",
+        "hi": "Inclusive upper bound for legal sampling.",
+        "confidence": "Recommendation confidence in [0.0, 1.0]. Clamp confidence should be high because clamps remove exploration; it does not change the clamp bounds.",
+        "rationale": "Brief evidence-grounded explanation."
+      },
+      "example": {
+        "type": "ClampNumeric",
+        "target": "SVC_C",
+        "lo": 0.01,
+        "hi": 100.0,
+        "confidence": 0.82,
+        "rationale": "Extreme C values caused instability in prior evaluations."
+      }
+    },
+    "DiversifyNumericPrior": {
+      "description": "Flatten the effective numeric sampling distribution across a bounded interval for one generation.",
+      "required_fields": [
+        "type",
+        "target",
+        "min",
+        "max",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "field_types": {
+        "type": "string",
+        "target": "string",
+        "min": "number",
+        "max": "number",
+        "strength": "weak | moderate | strong",
+        "confidence": "number",
+        "rationale": "string"
+      },
+      "field_descriptions": {
+        "type": "Always 'DiversifyNumericPrior'.",
+        "target": "The numeric parameter target handle from the active surface.",
+        "min": "Inclusive lower bound for the diversification interval.",
+        "max": "Inclusive upper bound for the diversification interval.",
+        "strength": "Semantic intervention intensity for the one-generation diversification overlay.",
+        "confidence": "Recommendation confidence in [0.0, 1.0]. Audit-only in v1: it reflects evidence strength and uncertainty, not runtime effect size.",
+        "rationale": "Brief evidence-grounded explanation."
+      },
+      "example": {
+        "type": "DiversifyNumericPrior",
+        "target": "LogisticRegression_C",
+        "min": 0.5,
+        "max": 5.0,
+        "strength": "moderate",
+        "confidence": 0.74,
+        "rationale": "Repeated widen attempts re-collapsed, so flatten this interval for one generation."
+      }
+    },
+    "SetBooleanPrior": {
+      "description": "Bias the sampling probability of a boolean hyperparameter toward true or false without eliminating either branch.",
+      "required_fields": [
+        "type",
+        "target",
+        "p_true",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "field_types": {
+        "type": "string",
+        "target": "string",
+        "p_true": "number",
+        "strength": "weak | moderate | strong",
+        "confidence": "number",
+        "rationale": "string"
+      },
+      "field_descriptions": {
+        "type": "Always 'SetBooleanPrior'.",
+        "target": "The boolean parameter target handle from the active surface.",
+        "p_true": "Desired probability of sampling the true branch in [0.0, 1.0].",
+        "strength": "Semantic blend intensity toward this prior.",
+        "confidence": "Recommendation confidence in [0.0, 1.0]. Audit-only in v1: it reflects evidence strength and uncertainty, not runtime effect size.",
+        "rationale": "Brief evidence-grounded explanation."
+      },
+      "example": {
+        "type": "SetBooleanPrior",
+        "target": "LogisticRegression_fit_intercept",
+        "p_true": 0.9,
+        "strength": "weak",
+        "confidence": 0.65,
+        "rationale": "Intercept fitting is usually beneficial for non-centered features."
+      }
+    }
+  },
+  "runtime_owned_fields": [
+    "run_id",
+    "generation",
+    "schema_version",
+    "chunk_id"
+  ],
+  "shared_invariants": [
+    "Do not emit runtime-owned metadata fields from model-facing prompts.",
+    "Do not invent targets or option labels outside the provided active surface.",
+    "Respect target-local legal bounds exactly for numeric and boolean actions.",
+    "Strength captures the intended semantic intervention size for non-clamp actions.",
+    "Confidence captures recommendation certainty only and does not change runtime realization in v1."
+  ],
+  "composition_notes": [
+    "Categorical effective-policy shaping uses entropic correction q(i) ∝ p(i)·exp(score_i) with a fixed v1 odds mapping: weak=1.5×, moderate=3.0×, strong=6.0×.",
+    "Numeric and boolean priors blend with the base distribution according to strength rather than replacing it outright.",
+    "DiversifyNumericPrior overrides numeric sampling with a bounded one-generation uniform interval before the generation resets.",
+    "ClampNumeric is a hard restriction and should be used only when the excluded region is clearly harmful."
+  ]
+}

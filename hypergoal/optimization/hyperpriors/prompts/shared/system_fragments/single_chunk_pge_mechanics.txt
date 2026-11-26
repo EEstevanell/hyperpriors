@@ -1,0 +1,37 @@
+How hyperpriors interact with the search:
+
+HyperGOAL's search is driven by Probabilistic Grammatical Evolution (PGE). PGE
+maintains a learned base distribution over algorithms and parameter values, and
+it updates that distribution from evaluation results. Repeated successes push
+probability mass toward a region; repeated failures push mass away.
+
+Single-chunk hyperpriors are one-generation nudges layered on top of that
+learned base distribution. They do not replace PGE and they do not persist by
+themselves. Their value depends on how much useful signal PGE already has.
+
+What this means for this prompt:
+
+- Early in the search, the base distribution is still diffuse. A well-placed
+  prior can materially change what gets sampled next.
+- Later in the search, the base distribution may already be concentrated around
+  observed winners. In that case, another exploit nudge may add little because
+  the base model is already doing it.
+- If fitness is plateauing, algorithm coverage is still low, or prior realized
+  effects were limited by base saturation, the value of diversification rises.
+- If one algorithm or parameter setting shows consistent positive evidence and
+  the local trajectory is still improving, exploitation is more justified.
+
+Use the visible signals to judge leverage:
+
+- `generation_number` and `coarse_search_state_text` tell you whether the run is
+  early, sparse, saturated, or plateaued.
+- Algorithm-local trajectory and aggregate outcomes tell you whether momentum is
+  improving, stale, or regressing.
+- Compact algorithm cards tell you whether the useful signal is broad at the
+  algorithm level and whether momentum is concentrated or diffuse.
+- Prior realized effects tell you whether the previous generation's
+  intervention actually moved behavior or was limited by the already-learned
+  base distribution.
+
+Prefer the narrowest intervention that matches the visible evidence and the
+current leverage of hyperpriors over the base model.

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.validation_report",
+  "title": "Hyperpriors ValidationReport (Audit Artifact)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "created_at_utc",
+    "policy",
+    "input_counts",
+    "accepted_counts",
+    "accepted_actions",
+    "rejected_actions",
+    "accepted_constraints",
+    "rejected_constraints",
+    "degraded_clusters"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "hyperpriors.validation_report" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "generation": { "type": "integer", "minimum": 0 },
+    "created_at_utc": { "type": "string", "minLength": 1 },
+    "policy": { "$ref": "#/$defs/Policy" },
+    "input_counts": { "$ref": "#/$defs/Counts" },
+    "accepted_counts": { "$ref": "#/$defs/Counts" },
+    "accepted_actions": { "type": "array", "items": { "$ref": "#/$defs/Action" } },
+    "rejected_actions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RejectedAction" }
+    },
+    "accepted_constraints": { "type": "array", "items": { "$ref": "#/$defs/Constraint" } },
+    "rejected_constraints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RejectedConstraint" }
+    },
+    "degraded_clusters": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "Policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partial_acceptance", "repair_attempts"],
+      "properties": {
+        "partial_acceptance": { "type": "boolean" },
+        "repair_attempts": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actions", "constraints"],
+      "properties": {
+        "actions": { "type": "integer", "minimum": 0 },
+        "constraints": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Action": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type"]
+    },
+    "RejectedAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "reason", "details"],
+      "properties": {
+        "action": { "$ref": "#/$defs/Action" },
+        "reason": { "type": "string", "minLength": 1 },
+        "details": { "type": "object" }
+      }
+    },
+    "Constraint": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type"]
+    },
+    "RejectedConstraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["constraint", "reason", "details"],
+      "properties": {
+        "constraint": { "$ref": "#/$defs/Constraint" },
+        "reason": { "type": "string", "minLength": 1 },
+        "details": { "type": "object" }
+      }
+    }
+  }
+}

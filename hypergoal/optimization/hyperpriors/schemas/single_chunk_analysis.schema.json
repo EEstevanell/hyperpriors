@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.single_chunk_analysis",
+  "title": "Hyperpriors Single-Chunk Analysis Output",
+  "description": "Single-chunk analysis payload with algorithm-only exploit and explore claim arrays.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reasoning", "exploit_claims", "explore_claims"],
+  "properties": {
+    "reasoning": {
+      "description": "Working analysis before committing to claims. Summarize the dominant evidence pattern, highest-signal algorithms, and exploit vs explore priorities for this generation.",
+      "type": "string",
+      "minLength": 1
+    },
+    "exploit_claims": {
+      "description": "Exploitation hypotheses expected to improve objective value in the next generation through algorithm-level steering.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExploitClaim"
+      },
+      "maxItems": 32
+    },
+    "explore_claims": {
+      "description": "Exploration hypotheses expected to reduce uncertainty or broaden algorithm coverage in the next generation.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExploreClaim"
+      },
+      "maxItems": 32
+    }
+  },
+  "$defs": {
+    "ExploitClaim": {
+      "description": "Structured exploit claim for one surfaced algorithm with immediate-gain intent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "option_label",
+        "advice",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "target": {
+          "description": "Exact algorithm handle from one visible compact algorithm card.",
+          "type": "string",
+          "minLength": 1
+        },
+        "option_label": {
+          "description": "Always null for single-chunk algorithm claims.",
+          "type": "null"
+        },
+        "advice": {
+          "description": "The model's recommended categorical advice direction for this algorithm claim.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "description": "Categorical advice kind.",
+              "type": "string",
+              "enum": ["PreferCategorical", "AvoidCategorical"]
+            }
+          }
+        },
+        "strength": {
+          "description": "Requested semantic intervention strength for this algorithm claim.",
+          "type": "string",
+          "enum": ["weak", "moderate", "strong"]
+        },
+        "confidence": {
+          "description": "Confidence in immediate objective gain if this algorithm advice is applied now, in [0, 1].",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Compact mechanism-focused rationale explaining why immediate gain is expected.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        }
+      }
+    },
+    "ExploreClaim": {
+      "description": "Structured explore claim for one surfaced algorithm with information-gain intent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "option_label",
+        "advice",
+        "strength",
+        "confidence",
+        "novelty",
+        "rationale"
+      ],
+      "properties": {
+        "target": {
+          "description": "Exact algorithm handle from one visible compact algorithm card.",
+          "type": "string",
+          "minLength": 1
+        },
+        "option_label": {
+          "description": "Always null for single-chunk algorithm claims.",
+          "type": "null"
+        },
+        "advice": {
+          "description": "The model's recommended categorical advice direction for this algorithm claim.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "description": "Categorical advice kind for exploration.",
+              "type": "string",
+              "enum": ["PreferCategorical"]
+            }
+          }
+        },
+        "strength": {
+          "description": "Requested semantic intervention strength for this algorithm claim.",
+          "type": "string",
+          "enum": ["weak", "moderate", "strong"]
+        },
+        "confidence": {
+          "description": "Confidence in expected information gain or uncertainty reduction, in [0, 1].",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "novelty": {
+          "description": "Why this algorithm is exploratory, under-covered, or uncertainty-reducing.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "rationale": {
+          "description": "Compact expected learning signal and how it would inform later algorithm choices.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        }
+      }
+    }
+  }
+}

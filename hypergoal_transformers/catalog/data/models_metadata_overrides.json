@@ -1,0 +1,128 @@
+{
+  "models": {
+    "Qwen/Qwen2.5-14B-Instruct": {
+      "parameter_count": 14700000000,
+      "parameter_count_source": "hf-model-card"
+    },
+    "Qwen/Qwen2.5-32B-Instruct": {
+      "parameter_count": 32500000000,
+      "parameter_count_source": "hf-model-card"
+    },
+    "albert-large-v1": {
+      "parameter_count": 17683968,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "albert-xxlarge-v1": {
+      "parameter_count": 222595584,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "BAAI/bge-m3": {
+      "parameter_count": 567754752,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "bert-base-multilingual-uncased": {
+      "parameter_count": 167356416,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "cardiffnlp/twitter-roberta-base-sentiment-latest": {
+      "parameter_count": 124647939,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "deepseek-ai/DeepSeek-R1-Distill-Llama-8B": {
+      "parameter_count": 8000000000,
+      "parameter_count_source": "hf-model-card-base-model"
+    },
+    "facebook/bart-large": {
+      "parameter_count": 406291456,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "finiteautomata/bertweet-base-sentiment-analysis": {
+      "parameter_count": 134902275,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "google-t5/t5-11b": {
+      "parameter_count": 11000000000,
+      "parameter_count_source": "hf-model-card"
+    },
+    "google-t5/t5-base": {
+      "parameter_count": 222903552,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "google/electra-base-discriminator": {
+      "parameter_count": 108891648,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "google/electra-large-discriminator": {
+      "parameter_count": 334092288,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "google/electra-small-discriminator": {
+      "parameter_count": 13483008,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "google/flan-t5-base": {
+      "parameter_count": 247577856,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "hf-internal-testing/tiny-random-T5ForConditionalGeneration": {
+      "parameter_count": 1113248,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "intfloat/e5-base-v2": {
+      "parameter_count": 109482240,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct": {
+      "parameter_count": 17000000000,
+      "parameter_count_source": "hf-model-card-activated-params"
+    },
+    "microsoft/Phi-4": {
+      "parameter_count": 14000000000,
+      "parameter_count_source": "hf-model-card"
+    },
+    "microsoft/Phi-4-mini-instruct": {
+      "parameter_count": 3800000000,
+      "parameter_count_source": "hf-model-card"
+    },
+    "microsoft/Phi-4-reasoning": {
+      "parameter_count": 14000000000,
+      "parameter_count_source": "hf-model-card"
+    },
+    "microsoft/deberta-base": {
+      "parameter_count": 138601728,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "microsoft/deberta-v3-base": {
+      "parameter_count": 183831552,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "microsoft/mdeberta-v3-base": {
+      "parameter_count": 278218752,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "mistralai/Mistral-7B-Instruct-v0.1": {
+      "parameter_count": 7000000000,
+      "parameter_count_source": "hf-model-card"
+    },
+    "mistralai/Mistral-Nemo-Instruct-2407": {
+      "parameter_count": 12000000000,
+      "parameter_count_source": "hf-model-card"
+    },
+    "siebert/sentiment-roberta-large-english": {
+      "parameter_count": 355361794,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "sshleifer/tiny-distilbert-base-uncased-finetuned-sst-2-english": {
+      "parameter_count": 59165,
+      "parameter_count_source": "checkpoint-sum-state-dict"
+    },
+    "sshleifer/tiny-gpt2": {
+      "parameter_count": 102714,
+      "parameter_count_source": "checkpoint-sum"
+    },
+    "textattack/bert-base-uncased-imdb": {
+      "parameter_count": 109483778,
+      "parameter_count_source": "checkpoint-sum"
+    }
+  }
+}

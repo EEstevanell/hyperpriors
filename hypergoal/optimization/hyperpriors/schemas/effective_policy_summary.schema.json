@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.effective_policy_summary",
+  "title": "Hyperpriors Effective Policy Summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "created_at_utc",
+    "strategy",
+    "touched_targets",
+    "empty_normalized_plan",
+    "effective_sampling_enabled",
+    "strength_counts",
+    "mean_effect_shift",
+    "max_effect_shift",
+    "withhold"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "hyperpriors.effective_policy_summary"
+    },
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "generation": { "type": "integer", "minimum": 0 },
+    "created_at_utc": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "strategy": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "touched_targets": { "type": "integer", "minimum": 0 },
+    "empty_normalized_plan": { "type": "boolean" },
+    "effective_sampling_enabled": { "type": "boolean" },
+    "strength_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weak": { "type": "integer", "minimum": 0 },
+        "moderate": { "type": "integer", "minimum": 0 },
+        "strong": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "mean_effect_shift": { "type": "number", "minimum": 0.0 },
+    "max_effect_shift": { "type": "number", "minimum": 0.0 },
+    "withhold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "count", "actions"],
+      "properties": {
+        "family": { "enum": ["algorithm-verdicts", "parameter-actions", null] },
+        "count": { "type": "integer", "minimum": 0 },
+        "actions": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}

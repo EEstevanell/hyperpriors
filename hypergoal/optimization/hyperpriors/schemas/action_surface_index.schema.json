@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.action_surface_index",
+  "title": "Hyperpriors ActionSurfaceIndex (Audit Artifact) - Handle-only Targets",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "created_at_utc",
+    "strategy",
+    "chunks",
+    "targets",
+    "budgets"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "hyperpriors.action_surface_index" },
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "generation": { "type": "integer", "minimum": 0 },
+    "created_at_utc": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "strategy": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "chunks": { "type": "array", "items": { "$ref": "#/$defs/Chunk" } },
+    "targets": { "type": "array", "items": { "$ref": "#/$defs/Target" } },
+    "budgets": { "$ref": "#/$defs/Budgets" }
+  },
+  "$defs": {
+    "StringId": { "type": "string", "minLength": 1, "maxLength": 512 },
+
+    "Chunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chunk_id", "label", "token_budget_hint", "complexity_weight"],
+      "properties": {
+        "chunk_id": { "$ref": "#/$defs/StringId" },
+        "label": { "type": "string" },
+        "token_budget_hint": { "type": "integer", "minimum": 0 },
+        "complexity_weight": { "type": "number", "minimum": 0.0 }
+      }
+    },
+
+    "OptionCatalogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["option_idx", "label"],
+      "properties": {
+        "option_idx": { "type": "integer", "minimum": 0 },
+        "label": { "type": ["string", "null"] }
+      }
+    },
+
+    "Ordering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog_ordering", "notes"],
+      "properties": {
+        "catalog_ordering": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "notes": { "type": "string" }
+      }
+    },
+
+    "CategoricalBounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+
+    "NumericBounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mean_min",
+        "mean_max",
+        "dev_min",
+        "dev_max",
+        "clamp_min",
+        "clamp_max"
+      ],
+      "properties": {
+        "mean_min": { "type": "number" },
+        "mean_max": { "type": "number" },
+        "dev_min": { "type": "number", "minimum": 0.0 },
+        "dev_max": { "type": "number", "minimum": 0.0 },
+        "clamp_min": { "type": "number" },
+        "clamp_max": { "type": "number" }
+      }
+    },
+
+    "BooleanBounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p_true_min", "p_true_max"],
+      "properties": {
+        "p_true_min": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "p_true_max": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+
+    "CategoricalTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chunk_id",
+        "target",
+        "target_family",
+        "kind",
+        "n_options",
+        "option_catalog",
+        "ordering",
+        "bounds"
+      ],
+      "properties": {
+        "chunk_id": { "$ref": "#/$defs/StringId" },
+        "target": { "$ref": "#/$defs/StringId" },
+        "target_family": {
+          "type": "string",
+          "enum": ["parameter", "algorithm_global", "algorithm_edge"]
+        },
+        "kind": { "type": "string", "const": "categorical" },
+        "n_options": { "type": "integer", "minimum": 1 },
+        "option_catalog": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/OptionCatalogEntry" }
+        },
+        "ordering": { "$ref": "#/$defs/Ordering" },
+        "bounds": { "$ref": "#/$defs/CategoricalBounds" }
+      }
+    },
+
+    "NumericTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chunk_id", "target", "kind", "bounds"],
+      "properties": {
+        "chunk_id": { "$ref": "#/$defs/StringId" },
+        "target": { "$ref": "#/$defs/StringId" },
+        "kind": { "type": "string", "const": "numeric" },
+        "bounds": { "$ref": "#/$defs/NumericBounds" }
+      }
+    },
+
+    "BooleanTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chunk_id", "target", "kind", "bounds"],
+      "properties": {
+        "chunk_id": { "$ref": "#/$defs/StringId" },
+        "target": { "$ref": "#/$defs/StringId" },
+        "kind": { "type": "string", "const": "boolean" },
+        "bounds": { "$ref": "#/$defs/BooleanBounds" }
+      }
+    },
+
+    "Target": {
+      "oneOf": [
+        { "$ref": "#/$defs/CategoricalTarget" },
+        { "$ref": "#/$defs/NumericTarget" },
+        { "$ref": "#/$defs/BooleanTarget" }
+      ]
+    },
+
+    "Budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_actions",
+        "strength_levels",
+        "max_constraints",
+        "max_resample_retries"
+      ],
+      "properties": {
+        "max_actions": { "type": "integer", "minimum": 0 },
+        "max_touched_targets": { "type": "integer", "minimum": 0 },
+        "strength_levels": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["weak", "moderate", "strong"] },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "max_constraints": { "type": "integer", "minimum": 0 },
+        "max_resample_retries": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.prompts.single_chunk.contract",
+  "title": "Hyperpriors Single-Chunk Prompt Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "surface_legend",
+    "stage_allowlists",
+    "unknown_handling",
+    "forbidden_assumptions",
+    "language_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "hyperpriors.prompts.single_chunk.contract.v1"
+    },
+    "surface_legend": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    },
+    "stage_allowlists": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysis",
+        "actions"
+      ],
+      "properties": {
+        "analysis": {
+          "$ref": "#/$defs/ActionTypeList"
+        },
+        "actions": {
+          "$ref": "#/$defs/ActionTypeList"
+        }
+      }
+    },
+    "unknown_handling": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    },
+    "forbidden_assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    },
+    "language_policy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    }
+  },
+  "$defs": {
+    "RuleLine": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ActionTypeList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  }
+}

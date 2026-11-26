@@ -1,0 +1,70 @@
+{
+  "prompt_id": "hyperpriors.hierarchical",
+  "strategy": "hierarchical",
+  "version": "generation_memory",
+  "required_vars": [
+    "problem_family",
+    "input_type_names",
+    "output_type_name",
+    "objective_names",
+    "objective_directions",
+    "generation_number",
+    "prior_memories_text",
+    "cluster_assessment_summary_text",
+    "algorithm_assessment_summary_text",
+    "parameter_refinement_summary_text",
+    "cluster_trajectory_digest_text",
+    "algorithm_trajectory_digest_text",
+    "algorithm_coverage_text",
+    "prior_realized_effects_text",
+    "algorithm_effect_history_text",
+    "parameter_effect_history_text",
+    "generation_outcome_deltas_text",
+    "hierarchical_contract_output_rules",
+    "hierarchical_contract_binding_rules",
+    "hierarchical_contract_unknown_handling",
+    "hierarchical_contract_forbidden_assumptions",
+    "response_contract_allowed_top_level_keys",
+    "response_contract_expected_json"
+  ],
+  "optional_vars": [
+    "response_contract_field_descriptions",
+    "response_contract_forbidden_keys",
+    "response_contract_line_grammar"
+  ],
+  "shared_system_fragments": [
+    "hierarchical_pge_mechanics"
+  ],
+  "artifact_encoder_compatibility": {},
+  "response_contract": {
+    "schema_filename": "hierarchical_generation_memory.schema.json",
+    "schema_id": "hyperpriors.hierarchical_generation_memory",
+    "json_only": true,
+    "allowed_top_level_keys": [
+      "reasoning",
+      "continuity_summary"
+    ],
+    "field_descriptions": {
+      "reasoning": "Working analysis before committing to continuity_summary. Summarize what changed or held steady across the three stage summaries. Written before continuity_summary.",
+      "continuity_summary": "Concise continuity record carried into future hierarchical prompts as historical context."
+    },
+    "forbidden_keys": [
+      "focused_cluster_ids",
+      "run_id",
+      "generation",
+      "schema_version",
+      "actions",
+      "algorithm_assessments"
+    ],
+    "line_grammar": [],
+    "task_instructions": [
+      "Produce a concise continuity summary grounded in the provided stage summaries, focused-cluster and focused-algorithm trajectory digests, focused-cluster algorithm coverage digest, prior realized-effect blocks, and generation outcome deltas.",
+      "Return reasoning as the first top-level key and continuity_summary as the second top-level key.",
+      "Do not include runtime identifiers (chunk_id, option_idx) or blend settings."
+    ],
+    "expected_json_output": {
+      "reasoning": "Deltas show best-so-far +0.012 and mean +0.004 (gen 2 → gen 3). Stage 1 kept ExampleCluster focused; Stage 2 explored one algorithm, avoided one and reported an earlier expectation contradicted; Stage 3 set one diversify that tests a stated expectation.",
+      "continuity_summary": "Before this generation's decisions, best-so-far rose by 0.012 and mean fitness by 0.004 (gen 2 → gen 3). This generation kept ExampleCluster focused, marked AlgorithmA exploit, AlgorithmB explore and AlgorithmC avoid, and diversified one AlgorithmA parameter over a rarely sampled part of its range. Expectations: AlgorithmA's rarely sampled part of the range scores at least as well as the favoured region — untested; AlgorithmC fits the memory limit — contradicted (3 OOM failures); AlgorithmB suits data of this size — untested."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+schema_version = "v1"
+
+[suite]
+name = "xsum"
+seeds = [42, 43, 44, 45, 46, 47, 48, 49]
+
+[approaches.no-hyperpriors]
+example = "xsum_experiment_no_hyperpriors"
+profile = "text-generation-finetune"
+
+[approaches.heuristic]
+example = "xsum_experiment_hyperpriors_heuristic"
+profile = "text-generation-finetune"
+
+[approaches.hierarchical]
+example = "xsum_experiment_hyperpriors_hierarchical"
+profile = "text-generation-finetune-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "xsum_experiment_hyperpriors_hierarchical_nemotron"
+profile = "text-generation-finetune-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]

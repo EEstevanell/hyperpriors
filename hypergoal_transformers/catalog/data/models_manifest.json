@@ -1,0 +1,4807 @@
+[
+  {
+    "model_id": "Alibaba-NLP/gte-modernbert-base",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "ModernBertModel"
+      ],
+      "model_type": "modernbert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50368,
+      "hidden_size": 768,
+      "num_layers": 22,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 149014272,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:13.749532+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "BAAI/bge-m3",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [],
+    "status_by_task": {
+      "embedding": "config-unavailable"
+    },
+    "reason_by_task": {
+      "embedding": "config-error:ImportError"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": null,
+      "is_decoder": null,
+      "is_encoder_decoder": null,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": null,
+      "parameter_count": 567754752,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:12.323330+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "Davlan/bert-base-multilingual-cased-ner-hrl",
+    "requested_tasks": [
+      "token-classification"
+    ],
+    "validated_tasks": [
+      "token-classification"
+    ],
+    "status_by_task": {
+      "token-classification": "ok"
+    },
+    "reason_by_task": {
+      "token-classification": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForTokenClassification"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 119547,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 9,
+      "parameter_count": 177270281,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.784522+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "Jean-Baptiste/roberta-large-ner-english",
+    "requested_tasks": [
+      "token-classification"
+    ],
+    "validated_tasks": [],
+    "status_by_task": {
+      "token-classification": "missing-task-head"
+    },
+    "reason_by_task": {
+      "token-classification": "metadata-not-compatible"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "RobertaForTokenClassification"
+      ],
+      "model_type": "roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50265,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 5,
+      "parameter_count": 354315783,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.956399+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "PlanTL-GOB-ES/roberta-base-bne",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50265,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.298812+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 151936,
+      "hidden_size": 1536,
+      "num_layers": 28,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 1543714304,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.982919+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 152064,
+      "hidden_size": 5120,
+      "num_layers": 48,
+      "num_attention_heads": 40,
+      "id2label_size": 2,
+      "parameter_count": 14700000000,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.154876+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen2.5-32B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 152064,
+      "hidden_size": 5120,
+      "num_layers": 64,
+      "num_attention_heads": 40,
+      "id2label_size": 2,
+      "parameter_count": 32500000000,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.154202+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 151936,
+      "hidden_size": 2048,
+      "num_layers": 36,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 3085938688,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.673980+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 152064,
+      "hidden_size": 3584,
+      "num_layers": 28,
+      "num_attention_heads": 28,
+      "id2label_size": 2,
+      "parameter_count": 7615616512,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.798747+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32000,
+      "hidden_size": 2048,
+      "num_layers": 22,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 1100048384,
+      "context_window": 2048
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.035439+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "albert-base-v1",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "AlbertForMaskedLM"
+      ],
+      "model_type": "albert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30000,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 11842272,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.308865+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "albert-large-v1",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "AlbertForMaskedLM"
+      ],
+      "model_type": "albert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30000,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 17683968,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.403728+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "albert-xlarge-v1",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "AlbertForMaskedLM"
+      ],
+      "model_type": "albert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30000,
+      "hidden_size": 2048,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 59047392,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.344878+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "albert-xxlarge-v1",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "AlbertForMaskedLM"
+      ],
+      "model_type": "albert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30000,
+      "hidden_size": 4096,
+      "num_layers": 12,
+      "num_attention_heads": 64,
+      "id2label_size": 2,
+      "parameter_count": 222595584,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.407163+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "bert-base-cased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForMaskedLM"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 28996,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 108932934,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.445238+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "bert-base-multilingual-cased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForMaskedLM"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 119547,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 178566653,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.628560+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "bert-base-multilingual-uncased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForMaskedLM"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 105879,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 167356416,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.597927+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "bert-base-uncased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForMaskedLM"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 110106428,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.526023+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "bert-large-cased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForMaskedLM"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 28996,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 334661958,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.706633+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "bert-large-uncased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForMaskedLM"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 336226108,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.800402+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "bhadresh-savani/bert-base-uncased-emotion",
+    "requested_tasks": [
+      "text-classification"
+    ],
+    "validated_tasks": [
+      "text-classification"
+    ],
+    "status_by_task": {
+      "text-classification": "ok"
+    },
+    "reason_by_task": {
+      "text-classification": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForSequenceClassification"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 6,
+      "parameter_count": 109487366,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.652193+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "requested_tasks": [
+      "text-classification"
+    ],
+    "validated_tasks": [],
+    "status_by_task": {
+      "text-classification": "config-unavailable"
+    },
+    "reason_by_task": {
+      "text-classification": "config-error:ImportError"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": null,
+      "is_decoder": null,
+      "is_encoder_decoder": null,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": null,
+      "parameter_count": 124647939,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:12.334292+00:00",
+      "hf_revision": null
+    },
+    "class_name_by_task": {
+      "text-classification": "HFTextClassifierTwitterRobertaSentiment"
+    }
+  },
+  {
+    "model_id": "dbmdz/bert-large-cased-finetuned-conll03-english",
+    "requested_tasks": [
+      "token-classification"
+    ],
+    "validated_tasks": [],
+    "status_by_task": {
+      "token-classification": "config-unavailable"
+    },
+    "reason_by_task": {
+      "token-classification": "config-error:ImportError"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": null,
+      "is_decoder": null,
+      "is_encoder_decoder": null,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": null,
+      "parameter_count": null,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:12.312188+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 8000000000,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.697902+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 151936,
+      "hidden_size": 1536,
+      "num_layers": 28,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 1777088000,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.728835+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 152064,
+      "hidden_size": 5120,
+      "num_layers": 48,
+      "num_attention_heads": 40,
+      "id2label_size": 2,
+      "parameter_count": 14770033664,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.888068+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 152064,
+      "hidden_size": 5120,
+      "num_layers": 64,
+      "num_attention_heads": 40,
+      "id2label_size": 2,
+      "parameter_count": 32763876352,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.520257+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 152064,
+      "hidden_size": 3584,
+      "num_layers": 28,
+      "num_attention_heads": 28,
+      "id2label_size": 2,
+      "parameter_count": 7615616512,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.906918+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "deepseek-ai/DeepSeek-V2-Lite",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "DeepseekV2ForCausalLM"
+      ],
+      "model_type": "deepseek_v2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 102400,
+      "hidden_size": 2048,
+      "num_layers": 27,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 15706484224,
+      "context_window": 163840
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.273174+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "distilbert-base-cased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "DistilBertForMaskedLM"
+      ],
+      "model_type": "distilbert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 28996,
+      "hidden_size": 768,
+      "num_layers": 6,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 65812036,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.080977+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "distilbert-base-multilingual-cased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "DistilBertForMaskedLM"
+      ],
+      "model_type": "distilbert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 119547,
+      "hidden_size": 768,
+      "num_layers": 6,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 135445755,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.140075+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "distilbert-base-uncased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "DistilBertForMaskedLM"
+      ],
+      "model_type": "distilbert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 768,
+      "num_layers": 6,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 66985530,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:13.820359+00:00",
+      "hf_revision": null
+    },
+    "class_name_by_task": {
+      "embedding": "HFEmbeddingDistilBertBaseUncased"
+    }
+  },
+  {
+    "model_id": "distilbert-base-uncased-finetuned-sst-2-english",
+    "requested_tasks": [
+      "text-classification"
+    ],
+    "validated_tasks": [],
+    "status_by_task": {
+      "text-classification": "config-unavailable"
+    },
+    "reason_by_task": {
+      "text-classification": "config-error:ImportError"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": null,
+      "is_decoder": null,
+      "is_encoder_decoder": null,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": null,
+      "parameter_count": null,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:12.331520+00:00",
+      "hf_revision": null
+    },
+    "class_name_by_task": {
+      "text-classification": "HFTextClassifierDistilBertSST2"
+    }
+  },
+  {
+    "model_id": "dslim/bert-base-NER",
+    "requested_tasks": [
+      "token-classification"
+    ],
+    "validated_tasks": [],
+    "status_by_task": {
+      "token-classification": "config-unavailable"
+    },
+    "reason_by_task": {
+      "token-classification": "config-error:ImportError"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": null,
+      "is_decoder": null,
+      "is_encoder_decoder": null,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": null,
+      "parameter_count": null,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:12.332537+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "elastic/distilbert-base-cased-finetuned-conll03-english",
+    "requested_tasks": [
+      "token-classification"
+    ],
+    "validated_tasks": [
+      "token-classification"
+    ],
+    "status_by_task": {
+      "token-classification": "ok"
+    },
+    "reason_by_task": {
+      "token-classification": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "DistilBertForTokenClassification"
+      ],
+      "model_type": "distilbert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 28996,
+      "hidden_size": 768,
+      "num_layers": 6,
+      "num_attention_heads": 12,
+      "id2label_size": 9,
+      "parameter_count": 65197833,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.263171+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "facebook/bart-base",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BartModel"
+      ],
+      "model_type": "bart",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 50265,
+      "hidden_size": 768,
+      "num_layers": 6,
+      "num_attention_heads": 12,
+      "id2label_size": 3,
+      "parameter_count": 139420416,
+      "context_window": 1024
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.445755+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "facebook/bart-large",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BartModel"
+      ],
+      "model_type": "bart",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 50265,
+      "hidden_size": 1024,
+      "num_layers": 12,
+      "num_attention_heads": 16,
+      "id2label_size": 3,
+      "parameter_count": 406291456,
+      "context_window": 1024
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.999144+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "facebook/bart-large-cnn",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BartForConditionalGeneration"
+      ],
+      "model_type": "bart",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 50264,
+      "hidden_size": 1024,
+      "num_layers": 12,
+      "num_attention_heads": 16,
+      "id2label_size": 3,
+      "parameter_count": 406290432,
+      "context_window": 1024
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.010257+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "finiteautomata/bertweet-base-sentiment-analysis",
+    "requested_tasks": [
+      "text-classification"
+    ],
+    "validated_tasks": [
+      "text-classification"
+    ],
+    "status_by_task": {
+      "text-classification": "ok"
+    },
+    "reason_by_task": {
+      "text-classification": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "RobertaForSequenceClassification"
+      ],
+      "model_type": "roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 64001,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 3,
+      "parameter_count": 134902275,
+      "context_window": 130
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.817587+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google-t5/t5-11b",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5WithLMHeadModel"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 128,
+      "id2label_size": 2,
+      "parameter_count": 11000000000,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.119342+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google-t5/t5-3b",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5WithLMHeadModel"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 2851599360,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.133622+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google-t5/t5-base",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 222903552,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.117209+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google-t5/t5-large",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 737668608,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.181225+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google-t5/t5-small",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 512,
+      "num_layers": 6,
+      "num_attention_heads": 8,
+      "id2label_size": 2,
+      "parameter_count": 60506880,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:13.841599+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/electra-base-discriminator",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "ElectraForPreTraining"
+      ],
+      "model_type": "electra",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 108891648,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.337061+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/electra-large-discriminator",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "ElectraForPreTraining"
+      ],
+      "model_type": "electra",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 334092288,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.349404+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/electra-small-discriminator",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "ElectraForPreTraining"
+      ],
+      "model_type": "electra",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 256,
+      "num_layers": 12,
+      "num_attention_heads": 4,
+      "id2label_size": 2,
+      "parameter_count": 13483008,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.379902+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/flan-t5-base",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 247577856,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.166210+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/flan-t5-large",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 783150080,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.418719+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/flan-t5-small",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 512,
+      "num_layers": 8,
+      "num_attention_heads": 6,
+      "id2label_size": 2,
+      "parameter_count": 76961152,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:13.816516+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/flan-t5-xl",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 2048,
+      "num_layers": 24,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 2849757184,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.429972+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/flan-t5-xxl",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32128,
+      "hidden_size": 4096,
+      "num_layers": 24,
+      "num_attention_heads": 64,
+      "id2label_size": 2,
+      "parameter_count": 11266928640,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.471639+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-2-27b-it",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Gemma2ForCausalLM"
+      ],
+      "model_type": "gemma2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 4608,
+      "num_layers": 46,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 27227128320,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.647702+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-2-2b-it",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Gemma2ForCausalLM"
+      ],
+      "model_type": "gemma2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 2304,
+      "num_layers": 26,
+      "num_attention_heads": 8,
+      "id2label_size": 2,
+      "parameter_count": 2614341888,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.358669+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-2-9b-it",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Gemma2ForCausalLM"
+      ],
+      "model_type": "gemma2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3584,
+      "num_layers": 42,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 9241705984,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.720940+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-12b-it",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.960761+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-12b-pt",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.098242+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-1b-it",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.447394+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-1b-pt",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.245970+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-270m-it",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.254947+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-270m-pt",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.283103+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-27b-it",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.861630+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-27b-pt",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.869916+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-4b-it",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.169410+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2-4b-pt",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.186570+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-27b-pt-res",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.759988+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2b-pt-att",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.456356+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2b-pt-mlp",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.466300+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2b-pt-res",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.384397+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-2b-pt-transcoders",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.474479+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-9b-it-res",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.657707+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-9b-pt-att",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.533360+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-9b-pt-mlp",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.548979+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "google/gemma-scope-9b-pt-res",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "gemma",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 256000,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 8192
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.527324+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "gpt2",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "model_type": "gpt2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50257,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 137022720,
+      "context_window": 1024
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:13.838748+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "gpt2-large",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "model_type": "gpt2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50257,
+      "hidden_size": 1280,
+      "num_layers": 36,
+      "num_attention_heads": 20,
+      "id2label_size": 2,
+      "parameter_count": 811778816,
+      "context_window": 1024
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.933308+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "gpt2-medium",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "model_type": "gpt2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50257,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 379988992,
+      "context_window": 1024
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.343193+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "gpt2-xl",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "model_type": "gpt2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50257,
+      "hidden_size": 1600,
+      "num_layers": 48,
+      "num_attention_heads": 25,
+      "id2label_size": 2,
+      "parameter_count": 1607942848,
+      "context_window": 1024
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.684660+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "hf-internal-testing/tiny-random-T5ForConditionalGeneration",
+    "requested_tasks": [
+      "text-generation-conditional"
+    ],
+    "validated_tasks": [
+      "text-generation-conditional"
+    ],
+    "status_by_task": {
+      "text-generation-conditional": "ok"
+    },
+    "reason_by_task": {
+      "text-generation-conditional": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "model_type": "t5",
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "vocab_size": 32100,
+      "hidden_size": 32,
+      "num_layers": 5,
+      "num_attention_heads": 4,
+      "id2label_size": 2,
+      "parameter_count": 1113248,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.739628+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "intfloat/e5-base-v2",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertModel"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 109482240,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.187432+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "intfloat/multilingual-e5-base",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "XLMRobertaModel"
+      ],
+      "model_type": "xlm-roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 250002,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 278044162,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.467774+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "intfloat/multilingual-e5-large-instruct",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "XLMRobertaModel"
+      ],
+      "model_type": "xlm-roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 250002,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 559890432,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:13.992142+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "jinaai/jina-embeddings-v3",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "XLMRobertaModel"
+      ],
+      "model_type": "xlm-roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 250002,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 572310396,
+      "context_window": 8194
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.875840+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-3.1-70B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 8192,
+      "num_layers": 80,
+      "num_attention_heads": 64,
+      "id2label_size": 2,
+      "parameter_count": 70553706496,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.467682+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-3.1-70B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 8192,
+      "num_layers": 80,
+      "num_attention_heads": 64,
+      "id2label_size": 2,
+      "parameter_count": 70553706496,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.591513+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-3.1-8B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 8030261248,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.620944+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 8030261248,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.639462+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-3.2-1B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 2048,
+      "num_layers": 16,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 1235814400,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.658310+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 2048,
+      "num_layers": 16,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 1235814400,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.704686+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-3.2-3B",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 24,
+      "id2label_size": 2,
+      "parameter_count": 3212749824,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.697315+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128256,
+      "hidden_size": 3072,
+      "num_layers": 28,
+      "num_attention_heads": 24,
+      "id2label_size": 2,
+      "parameter_count": 3212749824,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.776054+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Llama4ForConditionalGeneration"
+      ],
+      "model_type": "llama4",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": 2,
+      "parameter_count": 401583781376,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.509887+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Llama4ForConditionalGeneration"
+      ],
+      "model_type": "llama4",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": 2,
+      "parameter_count": 401649841664,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.161453+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-Original",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32000,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 2048
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.997206+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Llama4ForConditionalGeneration"
+      ],
+      "model_type": "llama4",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": 2,
+      "parameter_count": 17000000000,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.759847+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct-Original",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "llama",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32000,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 2048
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.946560+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "microsoft/Phi-3-medium-4k-instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Phi3ForCausalLM"
+      ],
+      "model_type": "phi3",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32064,
+      "hidden_size": 5120,
+      "num_layers": 40,
+      "num_attention_heads": 40,
+      "id2label_size": 2,
+      "parameter_count": 13960238080,
+      "context_window": 4096
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.308312+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "microsoft/Phi-3.5-mini-instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Phi3ForCausalLM"
+      ],
+      "model_type": "phi3",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32064,
+      "hidden_size": 3072,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 3821079552,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.284981+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "microsoft/Phi-4",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Phi3ForCausalLM"
+      ],
+      "model_type": "phi3",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 100352,
+      "hidden_size": 5120,
+      "num_layers": 40,
+      "num_attention_heads": 40,
+      "id2label_size": 2,
+      "parameter_count": 14000000000,
+      "context_window": 16384
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.288926+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Phi3ForCausalLM"
+      ],
+      "model_type": "phi3",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 200064,
+      "hidden_size": 3072,
+      "num_layers": 32,
+      "num_attention_heads": 24,
+      "id2label_size": 2,
+      "parameter_count": 3800000000,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.776208+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "microsoft/Phi-4-reasoning",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "Phi3ForCausalLM"
+      ],
+      "model_type": "phi3",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 100352,
+      "hidden_size": 5120,
+      "num_layers": 40,
+      "num_attention_heads": 40,
+      "id2label_size": 2,
+      "parameter_count": 14000000000,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.022025+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "microsoft/deberta-base",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "deberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50265,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 138601728,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.929655+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "microsoft/deberta-v3-base",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "deberta-v2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 128100,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 183831552,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.956207+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "microsoft/mdeberta-v3-base",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "deberta-v2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 251000,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 278218752,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:16.960413+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.1",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "MistralForCausalLM"
+      ],
+      "model_type": "mistral",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32000,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 7000000000,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.048184+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "MistralForCausalLM"
+      ],
+      "model_type": "mistral",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32000,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 7241732096,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.585863+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "mistralai/Mistral-7B-v0.1",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "MistralForCausalLM"
+      ],
+      "model_type": "mistral",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32000,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 7241732096,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.123026+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "mistralai/Mistral-Nemo-Base-2407",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "MistralForCausalLM"
+      ],
+      "model_type": "mistral",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 131072,
+      "hidden_size": 5120,
+      "num_layers": 40,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 12247782400,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.218306+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "mistralai/Mistral-Nemo-Instruct-2407",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "MistralForCausalLM"
+      ],
+      "model_type": "mistral",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 131072,
+      "hidden_size": 5120,
+      "num_layers": 40,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 12000000000,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.652925+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "mistralai/Mistral-Nemo-Instruct-FP8-2407",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": "mistral",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32000,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": null,
+      "context_window": 131072
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.236272+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": true,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "MixtralForCausalLM"
+      ],
+      "model_type": "mixtral",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 32000,
+      "hidden_size": 4096,
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "id2label_size": 2,
+      "parameter_count": 46702792704,
+      "context_window": 32768
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.269639+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "nomic-ai/nomic-embed-text-v1.5",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "NomicBertModel"
+      ],
+      "model_type": "nomic_bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30528,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 136731648,
+      "context_window": 2048
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.049159+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "pysentimiento/robertuito-base-uncased",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "RobertaForMaskedLM"
+      ],
+      "model_type": "roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30000,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 108818866,
+      "context_window": 130
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.361868+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "roberta-base",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "RobertaForMaskedLM"
+      ],
+      "model_type": "roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50265,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 124697947,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:15.185551+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "roberta-large",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "RobertaForMaskedLM"
+      ],
+      "model_type": "roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50265,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 355412571,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.927431+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [],
+    "status_by_task": {
+      "embedding": "config-unavailable"
+    },
+    "reason_by_task": {
+      "embedding": "config-error:ImportError"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": null,
+      "is_decoder": null,
+      "is_encoder_decoder": null,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": null,
+      "parameter_count": null,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:12.318507+00:00",
+      "hf_revision": null
+    },
+    "class_name_by_task": {
+      "embedding": "HFEmbeddingAllMiniLML6V2"
+    }
+  },
+  {
+    "model_id": "sentence-transformers/all-mpnet-base-v2",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [],
+    "status_by_task": {
+      "embedding": "config-unavailable"
+    },
+    "reason_by_task": {
+      "embedding": "config-error:ImportError"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [],
+      "model_type": null,
+      "is_decoder": null,
+      "is_encoder_decoder": null,
+      "vocab_size": null,
+      "hidden_size": null,
+      "num_layers": null,
+      "num_attention_heads": null,
+      "id2label_size": null,
+      "parameter_count": null,
+      "context_window": null
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:12.329504+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "XLMRobertaModel"
+      ],
+      "model_type": "xlm-roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 250002,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 278044162,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:13.823970+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "siebert/sentiment-roberta-large-english",
+    "requested_tasks": [
+      "text-classification"
+    ],
+    "validated_tasks": [
+      "text-classification"
+    ],
+    "status_by_task": {
+      "text-classification": "ok"
+    },
+    "reason_by_task": {
+      "text-classification": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "RobertaForSequenceClassification"
+      ],
+      "model_type": "roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50265,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 355361794,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.617121+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "sshleifer/tiny-distilbert-base-uncased-finetuned-sst-2-english",
+    "requested_tasks": [
+      "text-classification"
+    ],
+    "validated_tasks": [
+      "text-classification"
+    ],
+    "status_by_task": {
+      "text-classification": "ok"
+    },
+    "reason_by_task": {
+      "text-classification": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "DistilBertForSequenceClassification"
+      ],
+      "model_type": "distilbert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 2,
+      "num_layers": 2,
+      "num_attention_heads": 2,
+      "id2label_size": 2,
+      "parameter_count": 59165,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.777651+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "sshleifer/tiny-gpt2",
+    "requested_tasks": [
+      "text-generation"
+    ],
+    "validated_tasks": [
+      "text-generation"
+    ],
+    "status_by_task": {
+      "text-generation": "ok"
+    },
+    "reason_by_task": {
+      "text-generation": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "model_type": "gpt2",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 50257,
+      "hidden_size": 2,
+      "num_layers": 2,
+      "num_attention_heads": 2,
+      "id2label_size": 2,
+      "parameter_count": 102714,
+      "context_window": 1024
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:18.762492+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "textattack/bert-base-uncased-imdb",
+    "requested_tasks": [
+      "text-classification"
+    ],
+    "validated_tasks": [
+      "text-classification"
+    ],
+    "status_by_task": {
+      "text-classification": "ok"
+    },
+    "reason_by_task": {
+      "text-classification": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "BertForSequenceClassification"
+      ],
+      "model_type": "bert",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 30522,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 109483778,
+      "context_window": 512
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:14.633695+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "xlm-roberta-base",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "XLMRobertaForMaskedLM"
+      ],
+      "model_type": "xlm-roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 250002,
+      "hidden_size": 768,
+      "num_layers": 12,
+      "num_attention_heads": 12,
+      "id2label_size": 2,
+      "parameter_count": 278885778,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.711284+00:00",
+      "hf_revision": null
+    }
+  },
+  {
+    "model_id": "xlm-roberta-large",
+    "requested_tasks": [
+      "embedding"
+    ],
+    "validated_tasks": [
+      "embedding"
+    ],
+    "status_by_task": {
+      "embedding": "ok"
+    },
+    "reason_by_task": {
+      "embedding": "validated"
+    },
+    "is_gated": false,
+    "is_private": false,
+    "is_heavy": false,
+    "metadata": {
+      "pipeline_tag": null,
+      "architectures": [
+        "XLMRobertaForMaskedLM"
+      ],
+      "model_type": "xlm-roberta",
+      "is_decoder": false,
+      "is_encoder_decoder": false,
+      "vocab_size": 250002,
+      "hidden_size": 1024,
+      "num_layers": 24,
+      "num_attention_heads": 16,
+      "id2label_size": 2,
+      "parameter_count": 561192082,
+      "context_window": 514
+    },
+    "provenance": {
+      "source": "curated",
+      "refreshed_at_utc": "2026-04-14T11:17:17.557600+00:00",
+      "hf_revision": null
+    }
+  }
+]

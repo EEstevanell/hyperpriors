@@ -1,0 +1,16 @@
+How hyperpriors interact with the search:
+
+The search is driven by Probabilistic Grammatical Evolution (PGE), which keeps a
+probability distribution over algorithms and their parameters. After each
+generation, PGE moves this distribution part of the way toward the best-ranked
+successful evaluations of that generation. Failed evaluations are never selected,
+so they do not lower an option's probability directly; options lose probability
+only relative to the options that win.
+
+Your interventions adjust this distribution for one generation and are then
+discarded; PGE's learned distribution is not edited. Their lasting effect comes
+only through the evaluations they cause to be sampled, which PGE then learns from.
+
+Early in the search the distribution is diffuse and little evidence exists. Later
+it concentrates around what has worked. Regions it rarely samples, whether untested
+algorithms or rarely visited parameter values, carry little evidence either way.

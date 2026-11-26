@@ -1,0 +1,1017 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "model_id": "distilbert-base-uncased-finetuned-sst-2-english",
+      "requested_tasks": [
+        "text-classification"
+      ],
+      "priority": 100,
+      "notes": "sentiment baseline",
+      "class_name_by_task": {
+        "text-classification": "HFTextClassifierDistilBertSST2"
+      }
+    },
+    {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 100,
+      "notes": "baseline fast embedding",
+      "class_name_by_task": {
+        "embedding": "HFEmbeddingAllMiniLML6V2"
+      }
+    },
+    {
+      "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "requested_tasks": [
+        "text-classification"
+      ],
+      "priority": 95,
+      "notes": "sentiment baseline",
+      "class_name_by_task": {
+        "text-classification": "HFTextClassifierTwitterRobertaSentiment"
+      }
+    },
+    {
+      "model_id": "dslim/bert-base-NER",
+      "requested_tasks": [
+        "token-classification"
+      ],
+      "priority": 95,
+      "notes": "NER baseline"
+    },
+    {
+      "model_id": "sentence-transformers/all-mpnet-base-v2",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 95,
+      "notes": "strong embedding baseline"
+    },
+    {
+      "model_id": "BAAI/bge-m3",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 92,
+      "notes": "novel multilingual embedding"
+    },
+    {
+      "model_id": "intfloat/multilingual-e5-large-instruct",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 91,
+      "notes": "strong multilingual e5 instruct embedding"
+    },
+    {
+      "model_id": "dbmdz/bert-large-cased-finetuned-conll03-english",
+      "requested_tasks": [
+        "token-classification"
+      ],
+      "priority": 90,
+      "notes": "NER high quality"
+    },
+    {
+      "model_id": "distilbert-base-uncased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 90,
+      "notes": "legacy compatibility",
+      "class_name_by_task": {
+        "embedding": "HFEmbeddingDistilBertBaseUncased"
+      }
+    },
+    {
+      "model_id": "google-t5/t5-small",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 90,
+      "notes": "encoder-decoder"
+    },
+    {
+      "model_id": "gpt2",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 90,
+      "notes": "small open decoder model"
+    },
+    {
+      "model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 90,
+      "notes": "multilingual embedding"
+    },
+    {
+      "model_id": "Alibaba-NLP/gte-modernbert-base",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 88,
+      "notes": "modernbert embedding baseline"
+    },
+    {
+      "model_id": "nomic-ai/nomic-embed-text-v1.5",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 87,
+      "notes": "open embedding model"
+    },
+    {
+      "model_id": "google/flan-t5-small",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 86,
+      "notes": "small instruction-tuned t5"
+    },
+    {
+      "model_id": "elastic/distilbert-base-cased-finetuned-conll03-english",
+      "requested_tasks": [
+        "token-classification"
+      ],
+      "priority": 85,
+      "notes": "lightweight NER"
+    },
+    {
+      "model_id": "google-t5/t5-base",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 85,
+      "notes": "encoder-decoder"
+    },
+    {
+      "model_id": "google/flan-t5-base",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 85,
+      "notes": "instruction-tuned t5"
+    },
+    {
+      "model_id": "gpt2-medium",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 85,
+      "notes": "decoder model"
+    },
+    {
+      "model_id": "intfloat/e5-base-v2",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 85,
+      "notes": "retrieval-focused embeddings"
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-14B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 84,
+      "notes": "larger qwen instruct variant"
+    },
+    {
+      "model_id": "google/gemma-2-2b-it",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 82,
+      "notes": "gemma 2 instruct model"
+    },
+    {
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 82,
+      "notes": "phi-4 mini instruct"
+    },
+    {
+      "model_id": "bert-base-uncased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 80,
+      "notes": "legacy compatibility"
+    },
+    {
+      "model_id": "facebook/bart-base",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 80,
+      "notes": "encoder-decoder"
+    },
+    {
+      "model_id": "intfloat/multilingual-e5-base",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 80,
+      "notes": "multilingual retrieval embeddings"
+    },
+    {
+      "model_id": "jinaai/jina-embeddings-v3",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 80,
+      "notes": "strong multilingual embedding (license-sensitive)"
+    },
+    {
+      "model_id": "textattack/bert-base-uncased-imdb",
+      "requested_tasks": [
+        "text-classification"
+      ],
+      "priority": 80,
+      "notes": "sentiment"
+    },
+    {
+      "model_id": "mistralai/Mistral-Nemo-Instruct-2407",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 78,
+      "notes": "mistral nemo instruct"
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 77,
+      "notes": "mid-scale qwen instruct model"
+    },
+    {
+      "model_id": "google/gemma-2-9b-it",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 76,
+      "notes": "gemma 2 instruct model"
+    },
+    {
+      "model_id": "finiteautomata/bertweet-base-sentiment-analysis",
+      "requested_tasks": [
+        "text-classification"
+      ],
+      "priority": 75,
+      "notes": "social sentiment"
+    },
+    {
+      "model_id": "gpt2-large",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 75,
+      "notes": "decoder model"
+    },
+    {
+      "model_id": "Jean-Baptiste/roberta-large-ner-english",
+      "requested_tasks": [
+        "token-classification"
+      ],
+      "priority": 75,
+      "notes": "roberta ner"
+    },
+    {
+      "model_id": "microsoft/Phi-3.5-mini-instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 75,
+      "notes": "small instruct model"
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 75,
+      "notes": "open instruct model"
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 74,
+      "notes": "small chat decoder baseline"
+    },
+    {
+      "model_id": "roberta-base",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 75,
+      "notes": "legacy compatibility"
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-32B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 72,
+      "notes": "large qwen instruct variant"
+    },
+    {
+      "model_id": "albert-base-v1",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "albert-large-v1",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "albert-xlarge-v1",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "albert-xxlarge-v1",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "bert-base-cased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy compatibility"
+    },
+    {
+      "model_id": "bert-base-multilingual-cased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "bert-base-multilingual-uncased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "bert-large-cased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "bert-large-uncased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "bhadresh-savani/bert-base-uncased-emotion",
+      "requested_tasks": [
+        "text-classification"
+      ],
+      "priority": 70,
+      "notes": "emotion labels"
+    },
+    {
+      "model_id": "Davlan/bert-base-multilingual-cased-ner-hrl",
+      "requested_tasks": [
+        "token-classification"
+      ],
+      "priority": 70,
+      "notes": "multilingual NER"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "distilled reasoning model"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V2-Lite",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "distilbert-base-cased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "distilbert-base-multilingual-cased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "facebook/bart-large",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 70,
+      "notes": "legacy floor encoder-decoder model"
+    },
+    {
+      "model_id": "facebook/bart-large-cnn",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 70,
+      "notes": "summarization model"
+    },
+    {
+      "model_id": "google-t5/t5-11b",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 70,
+      "notes": "legacy floor encoder-decoder model"
+    },
+    {
+      "model_id": "google-t5/t5-3b",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 70,
+      "notes": "legacy floor encoder-decoder model"
+    },
+    {
+      "model_id": "google-t5/t5-large",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 70,
+      "notes": "legacy floor encoder-decoder model"
+    },
+    {
+      "model_id": "google/electra-base-discriminator",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "google/electra-large-discriminator",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "google/electra-small-discriminator",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "google/flan-t5-large",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 70,
+      "notes": "instruction-tuned t5"
+    },
+    {
+      "model_id": "google/flan-t5-xl",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 70,
+      "notes": "legacy floor encoder-decoder model"
+    },
+    {
+      "model_id": "google/flan-t5-xxl",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 70,
+      "notes": "legacy floor encoder-decoder model"
+    },
+    {
+      "model_id": "meta-llama/Llama-3.1-70B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "meta-llama/Llama-3.1-70B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "meta-llama/Llama-3.1-8B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "meta-llama/Llama-3.2-1B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "gated model family"
+    },
+    {
+      "model_id": "meta-llama/Llama-3.2-3B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "llama 4 instruct candidate"
+    },
+    {
+      "model_id": "microsoft/deberta-base",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "microsoft/deberta-v3-base",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "deberta family"
+    },
+    {
+      "model_id": "microsoft/mdeberta-v3-base",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "microsoft/Phi-3-medium-4k-instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "microsoft/Phi-4",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "microsoft/Phi-4-reasoning",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.1",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "mistralai/Mistral-7B-v0.1",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "mistralai/Mistral-Nemo-Base-2407",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "mistralai/Mistral-Nemo-Instruct-FP8-2407",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 70,
+      "notes": "legacy floor decoder-generation model"
+    },
+    {
+      "model_id": "PlanTL-GOB-ES/roberta-base-bne",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "pysentimiento/robertuito-base-uncased",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "xlm-roberta-large",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 70,
+      "notes": "legacy floor embedding model"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 68,
+      "notes": "large distilled reasoning model"
+    },
+    {
+      "model_id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 66,
+      "notes": "llama 4 instruct candidate"
+    },
+    {
+      "model_id": "gpt2-xl",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 65,
+      "notes": "decoder model"
+    },
+    {
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 65,
+      "notes": "gated model family"
+    },
+    {
+      "model_id": "siebert/sentiment-roberta-large-english",
+      "requested_tasks": [
+        "text-classification"
+      ],
+      "priority": 65,
+      "notes": "robust sentiment model"
+    },
+    {
+      "model_id": "xlm-roberta-base",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 65,
+      "notes": "multilingual embedding backbone"
+    },
+    {
+      "model_id": "google/gemma-2-27b-it",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 64,
+      "notes": "gemma 2 instruct model"
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 60,
+      "notes": "heavy instruct model"
+    },
+    {
+      "model_id": "roberta-large",
+      "requested_tasks": [
+        "embedding"
+      ],
+      "priority": 60,
+      "notes": "larger embedding backbone"
+    },
+    {
+      "model_id": "google/gemma-scope-2-27b-it",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 58,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-27b-pt",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 56,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 55,
+      "notes": "heavy distilled reasoning model"
+    },
+    {
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct-Original",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 55,
+      "notes": "llama 4 original instruct candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-12b-it",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 54,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-Original",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 53,
+      "notes": "llama 4 original instruct candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-12b-pt",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 52,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 52,
+      "notes": "llama 4 fp8 instruct candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-4b-it",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 50,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-4b-pt",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 48,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-1b-it",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 46,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-1b-pt",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 44,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-270m-it",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 42,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2-270m-pt",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 40,
+      "notes": "gemma scope 2 SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2b-pt-res",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 35,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2b-pt-att",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 34,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2b-pt-mlp",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 34,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-2b-pt-transcoders",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 33,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-9b-pt-res",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 33,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-9b-pt-att",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 32,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-9b-pt-mlp",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 32,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-9b-it-res",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 31,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "google/gemma-scope-27b-pt-res",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 30,
+      "notes": "gemma scope SAE suite candidate"
+    },
+    {
+      "model_id": "hf-internal-testing/tiny-random-T5ForConditionalGeneration",
+      "requested_tasks": [
+        "text-generation-conditional"
+      ],
+      "priority": 10,
+      "notes": "CI smoke model (tiny seq2seq)"
+    },
+    {
+      "model_id": "sshleifer/tiny-distilbert-base-uncased-finetuned-sst-2-english",
+      "requested_tasks": [
+        "text-classification"
+      ],
+      "priority": 10,
+      "notes": "CI smoke model (tiny sequence classifier)"
+    },
+    {
+      "model_id": "sshleifer/tiny-gpt2",
+      "requested_tasks": [
+        "text-generation"
+      ],
+      "priority": 10,
+      "notes": "CI smoke model (tiny causal LM)"
+    }
+  ]
+}

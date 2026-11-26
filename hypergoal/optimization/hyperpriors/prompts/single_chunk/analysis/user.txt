@@ -1,0 +1,38 @@
+Generation: {{generation_number}}
+
+Task:
+- Emit analysis claims only (no actions).
+- Use only algorithm targets present in the provided compact algorithm cards.
+- Algorithm-choice claim: target must match the exact algorithm handle shown in one algorithm card and option_label=null.
+- Keep claims concise and evidence-grounded; empty arrays are allowed when support is weak.
+
+Task Context:
+- problem_family={{problem_family}}
+- input_type_names={{input_type_names}}
+- output_type_name={{output_type_name}}
+- objective_names={{objective_names}}
+- objective_directions={{objective_directions}}
+- dataset_num_rows={{dataset_num_rows}}
+- dataset_description={{dataset_description}}
+
+Coarse search state:
+{{coarse_search_state_text}}
+
+Prior continuity records (historical context only; current evidence takes precedence):
+{{prior_memories_text}}
+
+Compute Environment:
+{{compute_environment_text}}
+
+Evidence Pattern Summary:
+{{evidence_pattern_summary}}
+
+Algorithm-local cards:
+{{algorithm_local_cards_text}}
+
+Artifacts:
+Budgets Encoding: {{budgets_format}}
+{{budgets_encoded}}
+
+Evidence Encoding: {{evidence_format}}
+{{evidence_encoded}}

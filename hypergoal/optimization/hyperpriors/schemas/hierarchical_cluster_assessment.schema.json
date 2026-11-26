@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.hierarchical_cluster_assessment",
+  "title": "Hyperpriors Hierarchical Cluster Assessment Output",
+  "description": "Stage-1 routing payload for hierarchical hyperpriors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasoning",
+    "focused_clusters",
+    "exploratory_clusters",
+    "excluded_clusters",
+    "cluster_assessment_summary",
+    "confidence"
+  ],
+  "properties": {
+    "reasoning": {
+      "description": "Working analysis before committing to routing decisions. Identify which clusters have the strongest evidence signal and your routing priorities. Written before the decision fields.",
+      "type": "string",
+      "minLength": 1
+    },
+    "focused_clusters": {
+      "description": "Focused clusters that will receive downstream intervention budgets.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FocusedCluster"
+      }
+    },
+    "exploratory_clusters": {
+      "description": "Exploratory clusters that will receive bounded Stage-2-only probing.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExploratoryCluster"
+      }
+    },
+    "excluded_clusters": {
+      "description": "Clusters excluded from intervention in this generation.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExcludedCluster"
+      }
+    },
+    "cluster_assessment_summary": {
+      "description": "Plain-language routing summary reused by downstream stages.",
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence": {
+      "description": "Overall confidence in the routing decision.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "$defs": {
+    "FocusedCluster": {
+      "description": "One focused cluster with deterministic quota-allocation metadata.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cluster_id",
+        "priority_ratio",
+        "rationale"
+      ],
+      "properties": {
+        "cluster_id": {
+          "description": "Canonical cluster identifier from the provided inventory.",
+          "type": "string",
+          "minLength": 1
+        },
+        "priority_ratio": {
+          "description": "Relative share used by runtime for residual budget allocation.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Why this cluster deserves intervention now.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    },
+    "ExploratoryCluster": {
+      "description": "One exploratory cluster and the rationale for probing it with fixed runtime quotas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cluster_id",
+        "rationale"
+      ],
+      "properties": {
+        "cluster_id": {
+          "description": "Canonical cluster identifier from the provided inventory.",
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "description": "Why this cluster deserves bounded exploratory routing.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    },
+    "ExcludedCluster": {
+      "description": "One excluded cluster and the rationale for skipping it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cluster_id",
+        "rationale"
+      ],
+      "properties": {
+        "cluster_id": {
+          "description": "Canonical cluster identifier from the provided inventory.",
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "description": "Why this cluster was excluded from intervention.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    }
+  }
+}

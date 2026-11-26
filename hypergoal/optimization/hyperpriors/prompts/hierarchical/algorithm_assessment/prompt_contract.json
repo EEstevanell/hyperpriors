@@ -1,0 +1,25 @@
+{
+  "schema_version": "hyperpriors.prompts.hierarchical.algorithm_assessment.contract.v1",
+  "stage": "algorithm_assessment",
+  "output_rules": [
+    "Emit reasoning first, then algorithm_assessments, algorithm_assessment_summary, and confidence only.",
+    "Every algorithm assessment must include algorithm_id, verdict, strength, confidence, and rationale (strength and rationale may be null only for neutral).",
+    "verdict must be one of exploit, explore, rescue, avoid, or neutral.",
+    "Do not emit canonical actions, chunk_id, option_idx, or parameter actions in this stage."
+  ],
+  "binding_rules": [
+    "Every algorithm_id must match an algorithm from the provided cluster-local surface exactly.",
+    "rescue rationales must name a repairable failure mode.",
+    "neutral must use null strength and may use a null rationale when evidence does not justify intervention."
+  ],
+  "unknown_handling": [
+    "If an algorithm is not present in the provided surface, omit it rather than guessing.",
+    "If evidence is weak, say so; choose explore if more samples would be informative, otherwise neutral.",
+    "If prior memories conflict with current evidence, explain the reversal briefly in rationale or summary.",
+    "If a runtime failure (OOM, TIMEOUT) is visible but no compute environment is provided, do not assume specific hardware limits — reason only from relative evidence patterns."
+  ],
+  "forbidden_assumptions": [
+    "Do not emit parameter targets or option labels that belong to later stages.",
+    "Do not assume algorithms outside the current focused cluster are available."
+  ]
+}

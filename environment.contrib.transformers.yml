@@ -1,0 +1,39 @@
+name: hypergoal
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - datasets>=2.0
+  - fsspec
+  - regex
+  - pytest
+  - black
+  - ruff
+  - isort
+  - rich>=13.0
+  - textual>=0.79.0
+  - numpy
+  - scipy
+  - matplotlib>=3.8
+  - keyring>=25.0
+  - openai>=1.0
+  - jsonschema>=4.0
+  - python-dateutil
+  - pytorch
+  - pytorch-cuda=12.4
+  - einops
+  - protobuf
+  - sentencepiece
+  - transformers>=4.39
+  - peft
+  - pip:
+      - bitsandbytes>=0.46.1
+      - rouge-score>=0.1.2
+      - sacrebleu>=2.4
+      - toons>=0.5.2
+      - -e "./hypergoal_transformers"
+      # Keep the contrib env as a superset of the base dev env; add transformer extras on top.
+      - -e ".[llm]"

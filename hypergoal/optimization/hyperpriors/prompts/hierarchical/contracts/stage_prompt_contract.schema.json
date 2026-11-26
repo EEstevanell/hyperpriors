@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.prompts.hierarchical.contract",
+  "title": "Hyperpriors Hierarchical Prompt Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "stage",
+    "output_rules",
+    "binding_rules",
+    "unknown_handling",
+    "forbidden_assumptions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "cluster_assessment",
+        "algorithm_assessment",
+        "parameter_refinement",
+        "generation_memory"
+      ]
+    },
+    "action_allowlist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "output_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    },
+    "binding_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    },
+    "unknown_handling": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    },
+    "forbidden_assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    }
+  },
+  "$defs": {
+    "RuleLine": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

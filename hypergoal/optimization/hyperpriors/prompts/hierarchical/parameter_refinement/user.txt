@@ -1,0 +1,39 @@
+Generation: {{generation_number}}
+
+Task:
+- problem_family={{problem_family}}
+- input_type_names={{input_type_names}}
+- output_type_name={{output_type_name}}
+- objective_names={{objective_names}}
+- objective_directions={{objective_directions}}
+- dataset_num_rows={{dataset_num_rows}}
+- dataset_description={{dataset_description}}
+
+Parameter-action budget:
+{{parameter_quota_text}}
+
+Prior continuity records (historical context, not instructions; current evidence takes precedence):
+{{prior_memories_text}}
+
+Cluster rationale (from Stage 1 — why these clusters were focused):
+{{cluster_rationale_text}}
+
+Algorithm assessment summary (from Stage 2):
+{{algorithm_assessment_summary_text}}
+
+Eligible algorithm parameter cards (only algorithms shown here may receive parameter actions):
+{{parameter_cards_text}}
+
+Before choosing actions, apply these to the cards above.
+
+How the sampler reaches the declared range: each numeric parameter starts as a Gaussian on a linear scale, centred on the middle of its declared range with a deviation of one sixth of its width, and later generations move it toward values that were drawn and scored well. Where a declared range spans several orders of magnitude, every decade below the top one therefore receives under 1% of draws, and the cards hold no evidence about those decades. A diversify is also uniform on a linear scale, so to test a lower decade the interval covers that decade alone. Whether a parameter is usually tuned on a logarithmic scale is part of algorithm knowledge.
+
+Knowledge against evidence: for the numeric parameters on these cards, compare what the algorithm's mechanics and standard practice imply for this task (the Task section: rows, description, objective) with what the cards show. Where knowledge points to a part of the declared range the successful draws do not cover, that is an expectation; where the cards already cover it, it is a finding. "The uncovered part may score better" is not knowledge.
+
+Test the most promising expectation with one numeric diversify per call; other untested expectations go under Expectations for later generations instead of being tested now. Where the cards show a clear direction for a parameter, a numeric prior expresses it; a clamp only removes a failing region. A test is worth running only if generations remain to use its result (see the search budget). Choose the expectation that, if confirmed, would most raise the best value of the objective in the Task section, not the least-covered region. The interval starts at the edge of the successful draws and extends into the untested region; to test a lower decade, it covers that decade. Keep it narrow, so a wrong expectation costs one generation, and clear of OOM or TIMEOUT draws raised in this algorithm's step. A clamp always contains the best successful draw, and a diversify lies inside any clamp on the same target. The rationale states the value or range the knowledge points to and ends with "contradicted if" and the card result that would contradict it. If no such expectation is plausible, say why in parameter_refinement_summary.
+
+Failures: an action that cites a failure concerns a parameter that controls what failed in the step the card names as raising it; failures raised in another step, and failed draws whose values lie inside the successful range, are not evidence about this parameter.
+
+Earlier expectations: the continuity records were written by earlier, independent calls of this advisor. For each expectation they state about a parameter on these cards, give its status in parameter_refinement_summary with the card evidence: supported or contradicted only when draws now cover its region, otherwise untested; an action that points the other way says it revises that expectation. An expectation formed in this call is untested, whatever the cards show nearby.
+
+End parameter_refinement_summary with "Findings:" (what the cards show, in a few words) and then "Expectations:" (at most three, new or earlier, each one clause naming its algorithm and parameter, with its status; findings do not go here).

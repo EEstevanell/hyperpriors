@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.hierarchical_algorithm_assessment",
+  "title": "Hyperpriors Hierarchical Algorithm Assessment Output",
+  "description": "Stage-2 verdict payload for one focused hierarchical cluster.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasoning",
+    "algorithm_assessments",
+    "algorithm_assessment_summary",
+    "confidence"
+  ],
+  "properties": {
+    "reasoning": {
+      "description": "Working analysis before committing to verdicts. Identify which algorithms have the clearest evidence signal and your verdict priorities. Written before the decision fields.",
+      "type": "string",
+      "minLength": 1
+    },
+    "algorithm_assessments": {
+      "description": "Per-algorithm verdicts for the current focused cluster.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AlgorithmAssessment"
+      }
+    },
+    "algorithm_assessment_summary": {
+      "description": "Cluster-local summary reused by Stage 3 and generation memory.",
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence": {
+      "description": "Overall confidence in the cluster-local algorithm assessment.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "$defs": {
+    "AlgorithmAssessment": {
+      "description": "One cluster-local verdict for one algorithm.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm_id",
+        "verdict",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "algorithm_id": {
+          "description": "Canonical algorithm identifier from the provided cluster-local surface.",
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "description": "Closed-set Stage-2 verdict used by runtime to compile algorithm-global actions.",
+          "type": "string",
+          "enum": [
+            "exploit",
+            "explore",
+            "rescue",
+            "avoid",
+            "neutral"
+          ]
+        },
+        "strength": {
+          "description": "Semantic strength chosen by the model for this verdict; null is allowed only for neutral.",
+          "enum": [
+            "weak",
+            "moderate",
+            "strong",
+            null
+          ]
+        },
+        "confidence": {
+          "description": "Confidence in this algorithm verdict.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Plain-language rationale for the verdict; null is allowed only for neutral.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1200
+        }
+      }
+    }
+  }
+}

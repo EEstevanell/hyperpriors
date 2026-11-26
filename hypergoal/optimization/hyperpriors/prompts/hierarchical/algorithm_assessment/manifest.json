@@ -1,0 +1,91 @@
+{
+  "prompt_id": "hyperpriors.hierarchical",
+  "strategy": "hierarchical",
+  "version": "algorithm_assessment",
+  "required_vars": [
+    "generation_number",
+    "problem_family",
+    "input_type_names",
+    "output_type_name",
+    "objective_names",
+    "objective_directions",
+    "dataset_num_rows",
+    "dataset_description",
+    "cluster_id",
+    "algorithm_quota_text",
+    "prior_memories_text",
+    "cluster_assessment_summary_text",
+    "algorithm_cards_text",
+    "compute_environment_text",
+    "search_budget_text",
+    "hierarchical_contract_output_rules",
+    "hierarchical_contract_binding_rules",
+    "hierarchical_contract_unknown_handling",
+    "hierarchical_contract_forbidden_assumptions",
+    "response_contract_allowed_top_level_keys",
+    "response_contract_expected_json"
+  ],
+  "optional_vars": [
+    "response_contract_field_descriptions",
+    "response_contract_forbidden_keys",
+    "response_contract_line_grammar"
+  ],
+  "shared_system_fragments": [
+    "hierarchical_pge_mechanics"
+  ],
+  "artifact_encoder_compatibility": {
+    "budgets": [
+      "json_v1",
+      "toons"
+    ],
+    "evidence": [
+      "json_v1",
+      "toons"
+    ]
+  },
+  "response_contract": {
+    "schema_filename": "hierarchical_algorithm_assessment.schema.json",
+    "schema_id": "hyperpriors.hierarchical_algorithm_assessment",
+    "json_only": true,
+    "allowed_top_level_keys": [
+      "reasoning",
+      "algorithm_assessments",
+      "algorithm_assessment_summary",
+      "confidence"
+    ],
+    "field_descriptions": {
+      "reasoning": "Working analysis before committing to verdicts. Identify algorithms with the clearest evidence signal, which failure modes are repairable, and verdict priorities for this cluster. Written before algorithm_assessments.",
+      "algorithm_assessments": "Per-algorithm verdicts for one focused cluster.",
+      "algorithm_assessment_summary": "Cluster-local summary reused by Stage 3 and generation memory.",
+      "confidence": "Overall confidence in this cluster's algorithm assessment."
+    },
+    "forbidden_keys": [
+      "actions",
+      "chunk_id",
+      "option_idx",
+      "run_id",
+      "generation",
+      "schema_version"
+    ],
+    "line_grammar": [],
+    "task_instructions": [
+      "Emit verdicts only; do not emit canonical actions or runtime-owned identifiers.",
+      "Use only algorithm IDs from the provided cluster-local surface.",
+      "Return reasoning as the first top-level key, followed by algorithm_assessments, algorithm_assessment_summary, and confidence only."
+    ],
+    "expected_json_output": {
+      "reasoning": "<your analysis of the algorithm cards>",
+      "algorithm_assessments": [
+        {
+          "algorithm_id": "<algorithm name copied from a card header>",
+          "verdict": "<exploit | explore | rescue | avoid | neutral>",
+          "strength": "<weak | moderate | strong; null for neutral>",
+          "confidence": "<number in [0, 1]>",
+          "rationale": "<evidence for this verdict, or the expectation it tests>"
+        }
+      ],
+      "algorithm_assessment_summary": "<cluster-local summary reused by Stage 3 and generation memory, including the expectation any verdict tests and what the cards show about earlier ones>",
+      "confidence": "<number in [0, 1]>"
+    }
+  }
+}

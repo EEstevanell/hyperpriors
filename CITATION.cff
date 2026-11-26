@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software or the run logs, please cite the article below."
+type: software
+title: "HyperGOAL: hyperpriors for AutoML"
+version: 2.0.0
+date-released: "2026-11-18"
+license: MIT
+repository-code: "https://github.com/EEstevanell/hyperpriors"
+keywords:
+  - automated machine learning
+  - large language models
+  - pipeline optimisation
+  - text classification
+authors:
+  - family-names: Estevanell-Valladares
+    given-names: Ernesto Luis
+    orcid: "https://orcid.org/0000-0002-1168-1767"
+preferred-citation:
+  type: article
+  title: "Hyperpriors: Combining LLM knowledge with search evidence in AutoML for text classification"
+  status: submitted
+  year: 2026
+  authors:
+    - family-names: Estevanell-Valladares
+      given-names: Ernesto Luis
+      orcid: "https://orcid.org/0000-0002-1168-1767"
+    - family-names: Gutierrez
+      given-names: Yoan
+      orcid: "https://orcid.org/0000-0002-4052-7427"
+    - family-names: Montoyo
+      given-names: Andrés
+      orcid: "https://orcid.org/0000-0002-3076-0890"
+    - family-names: Almeida Cruz
+      given-names: Yudivián
+      orcid: "https://orcid.org/0000-0002-2345-1387"
+    - family-names: Mitkov
+      given-names: Ruslan
+      orcid: "https://orcid.org/0000-0003-2522-066X"

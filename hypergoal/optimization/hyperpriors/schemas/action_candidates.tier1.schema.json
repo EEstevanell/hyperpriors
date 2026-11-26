@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.action_candidates.tier1",
+  "title": "Hyperpriors Action Candidates (Tier 1, model-facing)",
+  "description": "Model-facing single-chunk action candidates. Runtime-owned envelope fields are injected server-side.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "actions"
+  ],
+  "properties": {
+    "actions": {
+      "description": "Tier-1 single-chunk action candidates.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Tier1ActionCandidate"
+      }
+    },
+    "constraints": {
+      "description": "Tier-1 constraints are disabled for single-chunk action candidates.",
+      "type": "array",
+      "maxItems": 0
+    },
+    "notes": {
+      "description": "Optional compact diagnostics note.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "actions": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "properties": {
+                "source_claim_ref": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "source_claim_ref"
+              ]
+            }
+          }
+        },
+        "required": [
+          "actions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "notes"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "Strength": {
+      "description": "Semantic strength chosen for a Tier-1 candidate action.",
+      "type": "string",
+      "enum": ["weak", "moderate", "strong"]
+    },
+    "PreferCategorical": {
+      "description": "Increase probability mass for one categorical option decision.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target",
+        "option_label",
+        "strength",
+        "confidence",
+        "rationale",
+        "source_claim_ref"
+      ],
+      "properties": {
+        "type": {
+          "description": "Discriminator for categorical upweight action.",
+          "type": "string",
+          "const": "PreferCategorical"
+        },
+        "target": {
+          "description": "Simplified model-facing target identifier present in the provided action surface. Parameter actions use parameter target handles; algorithm actions use algorithm names from ALG lines.",
+          "type": "string",
+          "minLength": 1
+        },
+        "option_label": {
+          "description": "Parameter actions use a non-empty option label from the target-local TGT options. Algorithm actions use null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for preferring the option."
+        },
+        "confidence": {
+          "description": "Audit-only confidence in the candidate preference.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Optional compact rationale for the candidate preference.",
+          "type": ["string", "null"],
+          "maxLength": 1200
+        },
+        "source_claim_ref": {
+          "description": "Claim provenance reference. Use a resolved claim_ref string when claim-aligned; use null only for explicitly derived actions justified in notes.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "option_label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "option_label"
+            ]
+          },
+          "then": {
+            "properties": {
+              "option_label": {
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AvoidCategorical": {
+      "description": "Decrease probability mass for one categorical option decision.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target",
+        "option_label",
+        "strength",
+        "confidence",
+        "rationale",
+        "source_claim_ref"
+      ],
+      "properties": {
+        "type": {
+          "description": "Discriminator for categorical downweight action.",
+          "type": "string",
+          "const": "AvoidCategorical"
+        },
+        "target": {
+          "description": "Simplified model-facing target identifier present in the provided action surface. Parameter actions use parameter target handles; algorithm actions use algorithm names from ALG lines.",
+          "type": "string",
+          "minLength": 1
+        },
+        "option_label": {
+          "description": "Parameter actions use a non-empty option label from the target-local TGT options. Algorithm actions use null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for avoiding the option."
+        },
+        "confidence": {
+          "description": "Audit-only confidence in the candidate avoidance.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Optional compact rationale for the candidate avoidance.",
+          "type": ["string", "null"],
+          "maxLength": 1200
+        },
+        "source_claim_ref": {
+          "description": "Claim provenance reference. Use a resolved claim_ref string when claim-aligned; use null only for explicitly derived actions justified in notes.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "option_label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "option_label"
+            ]
+          },
+          "then": {
+            "properties": {
+              "option_label": {
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SetNumericPrior": {
+      "description": "Set a semantic numeric prior on one visible numeric target.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target",
+        "mean",
+        "dev",
+        "strength",
+        "confidence",
+        "rationale",
+        "source_claim_ref"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "SetNumericPrior"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mean": {
+          "type": "number"
+        },
+        "dev": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "type": ["string", "null"],
+          "maxLength": 1200
+        },
+        "source_claim_ref": {
+          "type": ["string", "null"],
+          "maxLength": 64
+        }
+      }
+    },
+    "ClampNumeric": {
+      "description": "Apply a hard numeric clamp on one visible numeric target.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target",
+        "min",
+        "max",
+        "confidence",
+        "rationale",
+        "source_claim_ref"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ClampNumeric"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "type": ["string", "null"],
+          "maxLength": 1200
+        },
+        "source_claim_ref": {
+          "type": ["string", "null"],
+          "maxLength": 64
+        }
+      }
+    },
+    "SetBooleanPrior": {
+      "description": "Set a semantic boolean prior on one visible boolean target.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target",
+        "p_true",
+        "strength",
+        "confidence",
+        "rationale",
+        "source_claim_ref"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "SetBooleanPrior"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "p_true": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "type": ["string", "null"],
+          "maxLength": 1200
+        },
+        "source_claim_ref": {
+          "type": ["string", "null"],
+          "maxLength": 64
+        }
+      }
+    },
+    "Tier1ActionCandidate": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PreferCategorical"
+        },
+        {
+          "$ref": "#/$defs/AvoidCategorical"
+        },
+        {
+          "$ref": "#/$defs/SetNumericPrior"
+        },
+        {
+          "$ref": "#/$defs/ClampNumeric"
+        },
+        {
+          "$ref": "#/$defs/SetBooleanPrior"
+        }
+      ]
+    }
+  }
+}

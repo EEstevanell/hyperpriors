@@ -1,0 +1,26 @@
+{
+  "schema_version": "hyperpriors.prompts.hierarchical.cluster_assessment.contract.v1",
+  "stage": "cluster_assessment",
+  "output_rules": [
+    "Emit reasoning first, then focused_clusters, exploratory_clusters, excluded_clusters, cluster_assessment_summary, and confidence only.",
+    "Every focused cluster must include cluster_id, priority_ratio, and rationale.",
+    "Every exploratory cluster must include cluster_id and rationale.",
+    "Every excluded cluster must include cluster_id and rationale.",
+    "Exploratory list order is semantically binding because runtime trims tail overflow in emitted order.",
+    "Do not emit algorithm verdicts, actions, chunk_id, option_idx, or target handles in this stage."
+  ],
+  "binding_rules": [
+    "Every focused, exploratory, or excluded cluster_id must match a cluster_id from the provided cluster cards exactly.",
+    "Use cluster IDs verbatim; do not rewrite, slug, or paraphrase them.",
+    "Routing is budget allocation only; selecting a cluster does not directly choose algorithms or parameters."
+  ],
+  "unknown_handling": [
+    "If a cluster is not present in the cluster cards, omit it rather than guessing.",
+    "If you omit a known cluster, runtime will treat it as excluded and record the normalization in audit artifacts.",
+    "If prior memories conflict with current evidence, follow current evidence and explain the change in rationale."
+  ],
+  "forbidden_assumptions": [
+    "Do not assume hidden clusters or hidden semantic types beyond those shown in the cluster cards.",
+    "Do not output algorithm-level or parameter-level decisions in this stage."
+  ]
+}

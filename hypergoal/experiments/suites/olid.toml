@@ -1,0 +1,41 @@
+schema_version = "v1"
+
+[suite]
+name = "olid"
+seeds = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+
+[approaches.no-hyperpriors]
+example = "olid_experiment_no_hyperpriors"
+profile = "benchmark-15m"
+
+[approaches.heuristic]
+example = "olid_experiment_hyperpriors_heuristic"
+profile = "benchmark-15m"
+
+[approaches.hierarchical]
+example = "olid_experiment_hyperpriors_hierarchical"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "olid_experiment_hyperpriors_hierarchical_nemotron"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-glm]
+example = "olid_experiment_hyperpriors_hierarchical_glm"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted]
+example = "olid_experiment_hyperpriors_hierarchical_redacted"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.rules]
+example = "olid_experiment_hyperpriors_rules"
+profile = "benchmark-15m"
+
+[approaches.rules-online]
+example = "olid_experiment_hyperpriors_rules_online"
+profile = "benchmark-15m"

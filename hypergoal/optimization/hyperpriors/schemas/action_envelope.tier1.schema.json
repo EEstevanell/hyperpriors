@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.action_envelope.tier1",
+  "title": "Hyperpriors ActionEnvelope (Tier 1 MVP; handle-only targets)",
+  "description": "Executable Tier-1 action envelope emitted by the single-chunk actions stage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "actions",
+    "constraints",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Schema identifier for Tier-1 action envelopes.",
+      "type": "string",
+      "const": "hyperpriors.action_envelope.tier1"
+    },
+    "run_id": {
+      "description": "Run identifier copied from request context.",
+      "type": "string",
+      "minLength": 1
+    },
+    "generation": {
+      "description": "Generation number copied from request context.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "actions": {
+      "description": "Tier-1 executable action list.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Tier1Action"
+      }
+    },
+    "constraints": {
+      "description": "Tier-1 constraint list.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Tier1Constraint"
+      }
+    },
+    "notes": {
+      "description": "Optional compact diagnostics note.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    }
+  },
+  "$defs": {
+    "Strength": {
+      "description": "Semantic strength chosen for a Tier-1 categorical action.",
+      "type": "string",
+      "enum": ["weak", "moderate", "strong"]
+    },
+    "PreferCategorical": {
+      "description": "Increase probability mass for one categorical option.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "option_idx",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "description": "Tier-1 action type discriminator.",
+          "type": "string",
+          "const": "PreferCategorical"
+        },
+        "chunk_id": {
+          "description": "Tier-1 chunk identifier.",
+          "type": "string",
+          "const": "tier1.global"
+        },
+        "target": {
+          "description": "Target handle to modify.",
+          "type": "string",
+          "minLength": 1
+        },
+        "option_idx": {
+          "description": "Option index to prefer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for preferring the option."
+        },
+        "confidence": {
+          "description": "Audit-only confidence in the Tier-1 preference.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Optional compact rationale for the Tier-1 preference.",
+          "type": ["string", "null"],
+          "maxLength": 1200
+        }
+      }
+    },
+    "AvoidCategorical": {
+      "description": "Decrease probability mass for one categorical option.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "option_idx",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "description": "Tier-1 action type discriminator.",
+          "type": "string",
+          "const": "AvoidCategorical"
+        },
+        "chunk_id": {
+          "description": "Tier-1 chunk identifier.",
+          "type": "string",
+          "const": "tier1.global"
+        },
+        "target": {
+          "description": "Target handle to modify.",
+          "type": "string",
+          "minLength": 1
+        },
+        "option_idx": {
+          "description": "Option index to avoid.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for avoiding the option."
+        },
+        "confidence": {
+          "description": "Audit-only confidence in the Tier-1 avoidance.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Optional compact rationale for the Tier-1 avoidance.",
+          "type": ["string", "null"],
+          "maxLength": 1200
+        }
+      }
+    },
+    "SetNumericPrior": {
+      "description": "Bias a numeric hyperparameter toward a target region.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "mean",
+        "dev",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "description": "Tier-1 action type discriminator.",
+          "type": "string",
+          "const": "SetNumericPrior"
+        },
+        "chunk_id": {
+          "description": "Tier-1 chunk identifier.",
+          "type": "string",
+          "const": "tier1.global"
+        },
+        "target": {
+          "description": "Numeric target handle to modify.",
+          "type": "string",
+          "minLength": 1
+        },
+        "mean": {
+          "description": "Target mean for the numeric prior.",
+          "type": "number"
+        },
+        "dev": {
+          "description": "Target deviation for the numeric prior.",
+          "type": "number",
+          "minimum": 0.0
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for the numeric prior."
+        },
+        "confidence": {
+          "description": "Audit-only confidence in the numeric prior.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Optional compact rationale for the numeric prior.",
+          "type": ["string", "null"],
+          "maxLength": 1200
+        }
+      }
+    },
+    "ClampNumeric": {
+      "description": "Hard-restrict a numeric hyperparameter to an interval.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "min",
+        "max",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "description": "Tier-1 action type discriminator.",
+          "type": "string",
+          "const": "ClampNumeric"
+        },
+        "chunk_id": {
+          "description": "Tier-1 chunk identifier.",
+          "type": "string",
+          "const": "tier1.global"
+        },
+        "target": {
+          "description": "Numeric target handle to clamp.",
+          "type": "string",
+          "minLength": 1
+        },
+        "min": {
+          "description": "Inclusive lower bound for the clamp interval.",
+          "type": "number"
+        },
+        "max": {
+          "description": "Inclusive upper bound for the clamp interval.",
+          "type": "number"
+        },
+        "confidence": {
+          "description": "Audit-only confidence in the numeric clamp.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Optional compact rationale for the numeric clamp.",
+          "type": ["string", "null"],
+          "maxLength": 1200
+        }
+      }
+    },
+    "DiversifyNumericPrior": {
+      "description": "Flatten numeric sampling across a bounded interval for one generation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "min",
+        "max",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "description": "Tier-1 action type discriminator.",
+          "type": "string",
+          "const": "DiversifyNumericPrior"
+        },
+        "chunk_id": {
+          "description": "Tier-1 chunk identifier.",
+          "type": "string",
+          "const": "tier1.global"
+        },
+        "target": {
+          "description": "Numeric target handle to diversify.",
+          "type": "string",
+          "minLength": 1
+        },
+        "min": {
+          "description": "Inclusive lower bound for the diversification interval.",
+          "type": "number"
+        },
+        "max": {
+          "description": "Inclusive upper bound for the diversification interval.",
+          "type": "number"
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for the diversification interval."
+        },
+        "confidence": {
+          "description": "Audit-only confidence in the numeric diversification action.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Optional compact rationale for the numeric diversification action.",
+          "type": ["string", "null"],
+          "maxLength": 1200
+        }
+      }
+    },
+    "SetBooleanPrior": {
+      "description": "Bias a boolean hyperparameter toward true or false.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "p_true",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "description": "Tier-1 action type discriminator.",
+          "type": "string",
+          "const": "SetBooleanPrior"
+        },
+        "chunk_id": {
+          "description": "Tier-1 chunk identifier.",
+          "type": "string",
+          "const": "tier1.global"
+        },
+        "target": {
+          "description": "Boolean target handle to modify.",
+          "type": "string",
+          "minLength": 1
+        },
+        "p_true": {
+          "description": "Target probability of sampling the true branch.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for the boolean prior."
+        },
+        "confidence": {
+          "description": "Audit-only confidence in the boolean prior.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Optional compact rationale for the boolean prior.",
+          "type": ["string", "null"],
+          "maxLength": 1200
+        }
+      }
+    },
+    "Tier1Action": {
+      "description": "Union of supported Tier-1 actions.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PreferCategorical"
+        },
+        {
+          "$ref": "#/$defs/AvoidCategorical"
+        },
+        {
+          "$ref": "#/$defs/SetNumericPrior"
+        },
+        {
+          "$ref": "#/$defs/ClampNumeric"
+        },
+        {
+          "$ref": "#/$defs/DiversifyNumericPrior"
+        },
+        {
+          "$ref": "#/$defs/SetBooleanPrior"
+        }
+      ]
+    },
+    "ChoiceInPredicate": {
+      "description": "Predicate restricting one target to a set of option indices.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "target",
+        "option_idx"
+      ],
+      "properties": {
+        "op": {
+          "description": "Predicate operator discriminator.",
+          "type": "string",
+          "const": "choice_in"
+        },
+        "target": {
+          "description": "Target handle to constrain.",
+          "type": "string",
+          "minLength": 1
+        },
+        "option_idx": {
+          "description": "Allowed option indices for the target.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "Resample": {
+      "description": "Resample constraint with bounded retries.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "predicate_ast",
+        "max_retries"
+      ],
+      "properties": {
+        "type": {
+          "description": "Constraint type discriminator.",
+          "type": "string",
+          "const": "Resample"
+        },
+        "predicate_ast": {
+          "description": "Predicate AST defining invalid samples.",
+          "$ref": "#/$defs/ChoiceInPredicate"
+        },
+        "max_retries": {
+          "description": "Maximum resample retries before exhaustion.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Tier1Constraint": {
+      "description": "Union of supported Tier-1 constraints.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Resample"
+        }
+      ]
+    }
+  }
+}

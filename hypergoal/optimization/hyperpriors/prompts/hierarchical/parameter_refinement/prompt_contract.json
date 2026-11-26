@@ -1,0 +1,40 @@
+{
+  "schema_version": "hyperpriors.prompts.hierarchical.parameter_refinement.contract.v1",
+  "stage": "parameter_refinement",
+  "action_allowlist": [
+    "PreferCategorical",
+    "AvoidCategorical",
+    "SetNumericPrior",
+    "DiversifyNumericPrior",
+    "ClampNumeric",
+    "SetBooleanPrior"
+  ],
+  "output_rules": [
+    "Emit reasoning first, then categorical_actions, numeric_prior_actions, numeric_diversify_actions, numeric_clamps, boolean_prior_actions, parameter_refinement_summary, and confidence only.",
+    "categorical_actions entries must include: target, option_label, intent, strength, confidence, rationale.",
+    "intent must be prefer or avoid for categorical targets.",
+    "numeric_prior_actions entries must include: target, mean, dev, strength, confidence, rationale.",
+    "numeric_diversify_actions entries must include: target, lo, hi, strength, confidence, rationale. lo <= hi.",
+    "numeric_clamps entries must include: target, lo, hi, confidence, rationale. lo <= hi.",
+    "boolean_prior_actions entries must include: target, p_true, strength, confidence, rationale.",
+    "strength must be one of weak, moderate, strong whenever the action family is not numeric_clamps.",
+    "Algorithm-global actions and __ALGORITHM_GLOBAL__ target are forbidden."
+  ],
+  "binding_rules": [
+    "Categorical targets must come from the categorical parameter surface. option_label must match exactly.",
+    "Numeric targets must come from the numeric parameter surface. Values must respect target-local bounds.",
+    "Boolean targets must come from the boolean parameter surface.",
+    "Do not emit both prefer and avoid for the same categorical target + option_label pair.",
+    "Targets owned by ineligible algorithms (avoid, neutral verdicts) are forbidden.",
+    "A clamp justified by a resource failure must target a parameter on the card that controls the quantity that failed."
+  ],
+  "unknown_handling": [
+    "If a target or option_label is not in the active parameter surface, omit it.",
+    "If legal bounds make a proposed value invalid, omit or revise the action."
+  ],
+  "forbidden_assumptions": [
+    "Do not reopen algorithm selection — algorithms are fixed by Stage 2.",
+    "Do not assume hidden targets, hidden options, or hidden action types.",
+    "Do not emit targets owned by algorithms not eligible in Stage 2."
+  ]
+}

@@ -1,0 +1,43 @@
+Generation: {{generation_number}}
+
+Task:
+- problem_family={{problem_family}}
+- input_type_names={{input_type_names}}
+- output_type_name={{output_type_name}}
+- objective_names={{objective_names}}
+- objective_directions={{objective_directions}}
+
+Prior continuity records:
+{{prior_memories_text}}
+
+Stage 1 summary:
+{{cluster_assessment_summary_text}}
+
+Stage 2 summary:
+{{algorithm_assessment_summary_text}}
+
+Stage 3 summary:
+{{parameter_refinement_summary_text}}
+
+Focused-cluster trajectory digest:
+{{cluster_trajectory_digest_text}}
+
+Focused-algorithm trajectory digest:
+{{algorithm_trajectory_digest_text}}
+
+Algorithm coverage:
+{{algorithm_coverage_text}}
+
+Prior realized effects:
+{{prior_realized_effects_text}}
+
+Recent algorithm-level effect history:
+{{algorithm_effect_history_text}}
+
+Recent parameter-level effect history:
+{{parameter_effect_history_text}}
+
+Generation outcome deltas:
+{{generation_outcome_deltas_text}}
+
+Record format: keep continuity_summary under 110 words. One sentence for the outcome deltas; one sentence of at most 35 words for the main verdicts and the tested parameters (not every nudge); then "Expectations:" with at most four clauses "claim — status", each naming its algorithm, taken from the Expectations (not the Findings) the stage summaries list and those still open in the prior records. An expectation first tested in this generation is untested; the outcome deltas predate this generation's decisions and do not judge it.

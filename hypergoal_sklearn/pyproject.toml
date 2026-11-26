@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hypergoal-sklearn"
+version = "2.0.0"
+description = "sklearn contrib algorithms for HyperGOAL."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Ernesto Luis Estevanell-Valladares"}]
+license-files = ["LICENSE"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "hypergoal>=2.0.0",
+  "scikit-learn>=1.7,<1.8",
+]
+
+
+[project.urls]
+Repository = "https://github.com/EEstevanell/hyperpriors"
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+package-dir = {"hypergoal_sklearn" = "."}
+packages = ["hypergoal_sklearn"]

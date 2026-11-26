@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.hierarchical_generation_memory",
+  "title": "Hyperpriors Hierarchical Generation Memory Output",
+  "description": "Generation-level continuity summary persisted after hierarchical compilation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasoning",
+    "continuity_summary"
+  ],
+  "properties": {
+    "reasoning": {
+      "description": "Working analysis before committing to the persisted continuity summary. Written before continuity_summary.",
+      "type": "string",
+      "minLength": 1
+    },
+    "continuity_summary": {
+      "description": "Plain-text continuity record injected into future hierarchical prompts.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

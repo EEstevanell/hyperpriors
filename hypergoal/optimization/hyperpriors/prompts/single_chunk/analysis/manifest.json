@@ -1,0 +1,113 @@
+{
+  "prompt_id": "hyperpriors.single_chunk",
+  "strategy": "single_chunk",
+  "version": "analysis",
+  "required_vars": [
+    "response_schema_name",
+    "analysis_claims_per_block",
+    "generation_number",
+    "problem_family",
+    "input_type_names",
+    "output_type_name",
+    "objective_names",
+    "objective_directions",
+    "dataset_num_rows",
+    "dataset_description",
+    "coarse_search_state_text",
+    "prior_memories_text",
+    "evidence_pattern_summary",
+    "compute_environment_text",
+    "algorithm_local_cards_text",
+    "budgets_format",
+    "budgets_encoded",
+    "evidence_format",
+    "evidence_encoded",
+    "action_surface_legend",
+    "response_contract_allowed_top_level_keys",
+    "response_contract_forbidden_keys",
+    "response_contract_task"
+  ],
+  "artifact_encoder_compatibility": {
+    "budgets": [
+      "json_v1",
+      "toons"
+    ],
+    "action_surface": [
+      "hscn_v4",
+      "toons"
+    ],
+    "evidence": [
+      "json_v1",
+      "toons"
+    ]
+  },
+  "shared_system_fragments": [
+    "single_chunk_pge_mechanics"
+  ],
+  "response_contract": {
+    "schema_filename": "single_chunk_analysis.schema.json",
+    "schema_id": "hyperpriors.single_chunk_analysis",
+    "json_only": true,
+    "allowed_top_level_keys": [
+      "reasoning",
+      "exploit_claims",
+      "explore_claims"
+    ],
+    "field_descriptions": {
+      "reasoning": "Working analysis before committing to claims. Identify the dominant evidence pattern, highest-signal targets, and exploit vs explore priorities. Written before exploit_claims and explore_claims.",
+      "exploit_claims": "Array of structured exploit claims for immediate objective gain (target, option_label=null, advice, strength, confidence, rationale). advice.type is PreferCategorical or AvoidCategorical. Targets must be exact algorithm handles shown in compact algorithm cards.",
+      "explore_claims": "Array of structured explore claims for information gain/uncertainty reduction (target, option_label=null, advice, strength, confidence, novelty, rationale). Explore claims use advice.type=PreferCategorical. Targets must be exact algorithm handles shown in compact algorithm cards."
+    },
+    "forbidden_keys": [
+      "budgets",
+      "action_surface",
+      "evidence",
+      "option_idx",
+      "run_id",
+      "generation",
+      "schema_version",
+      "chunk_id"
+    ],
+    "line_grammar": [],
+      "task_instructions": [
+      "Generate exploit/explore hypothesis claims (no actions).",
+      "Use only algorithm targets that appear in the provided compact algorithm cards.",
+      "Algorithm claim: target is an exact algorithm handle from one algorithm card; option_label must be null.",
+      "Keep claims concise and evidence-grounded; empty arrays are allowed."
+    ],
+    "expected_json_output": {
+      "reasoning": "<scratchpad before decision fields>",
+      "exploit_claims": [
+        {
+          "target": "AlgorithmHandleFromCard",
+          "option_label": null,
+          "advice": {
+            "type": "PreferCategorical"
+          },
+          "strength": "strong",
+          "confidence": 0.78,
+          "rationale": "<why this algorithm choice is exploitative>"
+        }
+      ],
+      "explore_claims": [
+        {
+          "target": "AlgorithmHandleFromCard",
+          "option_label": null,
+          "advice": {
+            "type": "PreferCategorical"
+          },
+          "strength": "weak",
+          "confidence": 0.42,
+          "novelty": "<why this algorithm choice is exploratory>",
+          "rationale": "<what uncertainty this explores>"
+        }
+      ]
+    }
+  },
+  "optional_vars": [
+    "operator_notes",
+    "response_contract_field_descriptions",
+    "response_contract_line_grammar",
+    "response_contract_expected_json"
+  ]
+}

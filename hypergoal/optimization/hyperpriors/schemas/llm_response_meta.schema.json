@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.llm_response_meta",
+  "title": "Hyperpriors LLM Response Metadata (Debug Artifact)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "created_at_utc",
+    "finish_reason",
+    "raw_id",
+    "usage",
+    "repair_attempts"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "hyperpriors.llm_response_meta"
+    },
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "generation": { "type": "integer", "minimum": 0 },
+    "created_at_utc": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "finish_reason": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "raw_id": { "type": ["string", "null"], "minLength": 1, "maxLength": 512 },
+    "usage": {
+      "type": ["object", "null"],
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "repair_attempts": { "type": "integer", "minimum": 0 },
+    "request_count": { "type": ["integer", "null"], "minimum": 0 },
+    "retry_count": { "type": ["integer", "null"], "minimum": 0 },
+    "parse_success": { "type": ["boolean", "null"] },
+    "validation_success": { "type": ["boolean", "null"] },
+    "provider_error_count": { "type": ["integer", "null"], "minimum": 0 },
+    "latency_ms": { "type": ["number", "null"], "minimum": 0 },
+    "credential_slot": { "type": ["integer", "null"], "minimum": 0 },
+    "credential_rotation_count": { "type": ["integer", "null"], "minimum": 0 },
+    "tried_credential_slots": {
+      "type": ["array", "null"],
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "rate_limit_wait_count": { "type": ["integer", "null"], "minimum": 0 },
+    "rate_limit_wait_seconds_total": { "type": ["number", "null"], "minimum": 0 },
+    "pool_retry_cycle_count": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}

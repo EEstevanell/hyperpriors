@@ -1,0 +1,35 @@
+{
+  "schema_version": "hyperpriors.prompts.single_chunk.contract.v1",
+  "surface_legend": [
+    "Each compact algorithm card names one bindable algorithm-choice target using `Algorithm target handle: <AlgorithmName>` and shows Base-model sampling state for that algorithm.",
+    "Sampling probabilities are priors from the Base model, not observed evidence and not performance scores.",
+    "Compare sampling probabilities only within the visible algorithm set; do not treat them as objective scores.",
+    "When evidence is present, it should dominate priors; use priors mainly when evidence is missing or ambiguous."
+  ],
+  "stage_allowlists": {
+    "analysis": [],
+    "actions": [
+      "PreferCategorical",
+      "AvoidCategorical"
+    ]
+  },
+  "unknown_handling": [
+    "Do not invent targets or option labels. Every claim must map to one visible compact algorithm card. If you cannot find an exact match, omit the claim.",
+    "Algorithm-choice claim: target must be exactly the algorithm handle shown in an algorithm-local card and option_label must be null.",
+    "Single-chunk analysis does not emit parameter, numeric, or boolean claims.",
+    "Never attach a non-null option_label to an algorithm target.",
+    "Strength must reflect the semantic intervention you want the runtime to apply: weak, moderate, or strong.",
+    "Confidence must reflect evidence strength and uncertainty only: be cautious when evidence is absent or mixed; be strong only when evidence is clearly supportive and not contradicted.",
+    "Keep novelty/rationale concise (1-2 sentences) and specific to this task and the provided evidence; avoid generic textbook descriptions.",
+    "If a runtime failure (OOM, TIMEOUT) is visible but no compute environment is provided, do not assume specific hardware limits — reason only from relative evidence patterns."
+  ],
+  "forbidden_assumptions": [
+    "Do not infer hidden targets, hidden options, hidden budgets, or hidden constraints.",
+    "Do not emit runtime-owned metadata fields."
+  ],
+  "language_policy": [
+    "Do not use undefined internal jargon in model-facing prompts.",
+    "If internal terms are used, define them inline in the same prompt block.",
+    "Prefer concrete operational wording over architecture shorthand."
+  ]
+}

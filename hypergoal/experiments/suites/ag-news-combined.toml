@@ -1,0 +1,33 @@
+schema_version = "v1"
+
+[suite]
+name = "ag-news-combined"
+seeds = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+
+[approaches.no-hyperpriors]
+example = "ag_news_combined_experiment_no_hyperpriors"
+profile = "text-classification-combined-ag-news"
+
+[approaches.heuristic]
+example = "ag_news_combined_experiment_hyperpriors_heuristic"
+profile = "text-classification-combined-ag-news"
+
+[approaches.hierarchical]
+example = "ag_news_combined_experiment_hyperpriors_hierarchical"
+profile = "text-classification-combined-ag-news-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "ag_news_combined_experiment_hyperpriors_hierarchical_nemotron"
+profile = "text-classification-combined-ag-news-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-glm]
+example = "ag_news_combined_experiment_hyperpriors_hierarchical_glm"
+profile = "text-classification-combined-ag-news-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted]
+example = "ag_news_combined_experiment_hyperpriors_hierarchical_redacted"
+profile = "text-classification-combined-ag-news-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]

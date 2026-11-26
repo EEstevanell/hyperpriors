@@ -1,0 +1,25 @@
+schema_version = "v1"
+
+# Six seeds (42-47). Not part of the runs reported in the paper.
+[suite]
+name = "sst2-dilution"
+seeds = [42, 43, 44, 45, 46, 47]
+
+# Approaches: no-hyperpriors, heuristic, hierarchical.
+[approaches.no-hyperpriors]
+example = "sst2_dilution_experiment_no_hyperpriors"
+profile = "text-classification-combined"
+
+[approaches.heuristic]
+example = "sst2_dilution_experiment_hyperpriors_heuristic"
+profile = "text-classification-combined"
+
+[approaches.hierarchical]
+example = "sst2_dilution_experiment_hyperpriors_hierarchical"
+profile = "text-classification-combined-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "sst2_dilution_experiment_hyperpriors_hierarchical_nemotron"
+profile = "text-classification-combined-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]

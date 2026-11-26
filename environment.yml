@@ -1,0 +1,41 @@
+name: hypergoal
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - datasets>=2.0
+  - fsspec
+  - regex
+  - pytest
+  - black
+  - ruff
+  - isort
+  - rich>=13.0
+  - textual>=0.79.0
+  - numpy>=1.24
+  - scipy>=1.10
+  - matplotlib>=3.8
+  - keyring>=25.0
+  - openai>=1.0
+  - jsonschema>=4.0
+  - python-dateutil
+  - pytorch
+  - pytorch-cuda=12.4
+  - einops
+  - protobuf
+  - sentencepiece
+  - transformers>=4.39
+  - peft>=0.11
+  - pip:
+      - bitsandbytes>=0.46.1
+      - rouge-score>=0.1.2
+      - sacrebleu>=2.4
+      - toons>=0.5.2
+      - -e "./hypergoal_transformers[finetune]"
+      - -e ./hypergoal_sklearn
+      - -e ./hypergoal_nltk
+      # Core package with the three algorithm packages.
+      - -e ".[llm]"

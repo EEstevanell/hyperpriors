@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hypergoal"
+version = "2.0.0"
+description = "HyperGOAL: hyperpriors for AutoML."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Ernesto Luis Estevanell-Valladares"}]
+license-files = ["LICENSE"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "datasets>=2.0",
+  "cloudpickle>=3.0",
+  "rouge-score>=0.1.2",
+  "rich>=13.0",
+  "sacrebleu>=2.4",
+  "textual>=0.79.0",
+  "toons>=0.5.2",
+]
+
+
+[project.urls]
+Repository = "https://github.com/EEstevanell/hyperpriors"
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "ruff>=0.5",
+  "black>=24.0",
+  "isort>=5.13",
+]
+tensor = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+]
+secrets = [
+  "keyring>=25.0",
+]
+llm = [
+  "openai>=1.0",
+  "jsonschema>=4.0",
+]
+
+[project.scripts]
+hypergoal = "hypergoal.cli.main:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["hypergoal", "hypergoal.*"]
+
+[tool.setuptools.package-data]
+"hypergoal.examples.experiments" = ["assets/**/*.json"]
+"hypergoal.experiments" = ["suites/*.toml"]
+"hypergoal.optimization.hyperpriors" = ["schemas/*.json"]
+"hypergoal.optimization.hyperpriors.prompts" = ["**/*.json", "**/*.txt"]
+"hypergoal.slurm" = ["profiles/*.toml"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+extend-exclude = "/(\\.venv|build|dist)/"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint.per-file-ignores]
+"hypergoal_transformers/catalog/generated/*.py" = ["F401"]

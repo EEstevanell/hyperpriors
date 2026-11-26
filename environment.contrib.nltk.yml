@@ -1,0 +1,12 @@
+name: hypergoal
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pytest
+  - rich>=13.0
+  - nltk>=3.8
+  - pip:
+      # Install core package only (contrib package is installed explicitly when needed).
+      - -e .

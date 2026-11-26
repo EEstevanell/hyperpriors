@@ -1,0 +1,9 @@
+schema_version = "v1"
+
+[suite]
+name = "e2e-nlg"
+seeds = [42, 43, 44, 45, 46, 47]
+
+[approaches.finetune]
+example = "e2e_nlg_experiment_finetune"
+profile = "text-generation-finetune"

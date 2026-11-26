@@ -1,0 +1,46 @@
+schema_version = "v1"
+
+[suite]
+name = "liar"
+seeds = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+
+[approaches.no-hyperpriors]
+example = "liar_experiment_no_hyperpriors"
+profile = "benchmark-15m"
+
+[approaches.heuristic]
+example = "liar_experiment_hyperpriors_heuristic"
+profile = "benchmark-15m"
+
+[approaches.hierarchical]
+example = "liar_experiment_hyperpriors_hierarchical"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "liar_experiment_hyperpriors_hierarchical_nemotron"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-glm]
+example = "liar_experiment_hyperpriors_hierarchical_glm"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted]
+example = "liar_experiment_hyperpriors_hierarchical_redacted"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted-nemotron]
+example = "liar_experiment_hyperpriors_hierarchical_redacted_nemotron"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.rules]
+example = "liar_experiment_hyperpriors_rules"
+profile = "benchmark-15m"
+
+[approaches.rules-online]
+example = "liar_experiment_hyperpriors_rules_online"
+profile = "benchmark-15m"

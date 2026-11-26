@@ -1,0 +1,138 @@
+{
+  "prompt_id": "hyperpriors.hierarchical",
+  "strategy": "hierarchical",
+  "version": "parameter_refinement",
+  "required_vars": [
+    "generation_number",
+    "problem_family",
+    "input_type_names",
+    "output_type_name",
+    "objective_names",
+    "objective_directions",
+    "dataset_num_rows",
+    "dataset_description",
+    "parameter_quota_text",
+    "prior_memories_text",
+    "cluster_rationale_text",
+    "algorithm_assessment_summary_text",
+    "parameter_cards_text",
+    "compute_environment_text",
+    "search_budget_text",
+    "hierarchical_contract_output_rules",
+    "hierarchical_contract_binding_rules",
+    "hierarchical_contract_unknown_handling",
+    "hierarchical_contract_forbidden_assumptions",
+    "hierarchical_contract_action_semantics",
+    "response_contract_allowed_top_level_keys",
+    "response_contract_expected_json"
+  ],
+  "optional_vars": [
+    "response_contract_field_descriptions",
+    "response_contract_forbidden_keys",
+    "response_contract_line_grammar"
+  ],
+  "shared_system_fragments": [
+    "hierarchical_pge_mechanics"
+  ],
+  "artifact_encoder_compatibility": {
+    "budgets": [
+      "json_v1",
+      "toons"
+    ],
+    "evidence": [
+      "json_v1",
+      "toons"
+    ]
+  },
+    "response_contract": {
+    "schema_filename": "hierarchical_parameter_refinement.schema.json",
+    "schema_id": "hyperpriors.hierarchical_parameter_refinement",
+    "json_only": true,
+    "allowed_top_level_keys": [
+      "reasoning",
+      "categorical_actions",
+      "numeric_prior_actions",
+      "numeric_diversify_actions",
+      "numeric_clamps",
+      "boolean_prior_actions",
+      "parameter_refinement_summary",
+      "confidence"
+    ],
+    "field_descriptions": {
+      "reasoning": "Working analysis before committing to parameter actions. Summarize which eligible algorithms need intervention and which parameter targets have the clearest evidence direction. Written before actions.",
+      "categorical_actions": "Categorical parameter actions (prefer/avoid) restricted to eligible algorithms from Stage 2.",
+      "numeric_prior_actions": "Soft numeric prior actions restricted to eligible algorithms from Stage 2.",
+      "numeric_diversify_actions": "One-generation numeric diversification actions that sample a target uniformly over [lo, hi] for eligible algorithms from Stage 2.",
+      "numeric_clamps": "Hard numeric clamp actions restricted to eligible algorithms from Stage 2.",
+      "boolean_prior_actions": "Soft boolean prior actions restricted to eligible algorithms from Stage 2.",
+      "parameter_refinement_summary": "Brief explanation of the overall parameter refinement strategy for this cluster.",
+      "confidence": "Overall confidence in the parameter refinement decisions."
+    },
+    "forbidden_keys": [
+      "focused_cluster_ids",
+      "run_id",
+      "generation",
+      "schema_version",
+      "algorithm_assessments"
+    ],
+    "line_grammar": [],
+    "task_instructions": [
+      "Emit parameter actions for eligible algorithms (exploit, explore, rescue) only.",
+      "Do not reopen algorithm choice or emit __ALGORITHM_GLOBAL__ actions.",
+      "Return reasoning as the first top-level key, followed by the five action-family arrays, parameter_refinement_summary, and confidence only."
+    ],
+    "expected_json_output": {
+      "reasoning": "<your analysis of the parameter cards>",
+      "categorical_actions": [
+        {
+          "target": "ExampleAlgorithm_example_choice",
+          "option_label": "<option label copied from the card>",
+          "intent": "<prefer | avoid>",
+          "strength": "<weak | moderate | strong>",
+          "confidence": "<number in [0, 1]>",
+          "rationale": "<evidence for this action, or the expectation it tests>"
+        }
+      ],
+      "numeric_prior_actions": [
+        {
+          "target": "ExampleAlgorithm_example_rate",
+          "mean": "<number within the declared range>",
+          "dev": "<number within the legal dev range>",
+          "strength": "<weak | moderate | strong>",
+          "confidence": "<number in [0, 1]>",
+          "rationale": "<evidence for this action, or the expectation it tests>"
+        }
+      ],
+      "numeric_diversify_actions": [
+        {
+          "target": "ExampleAlgorithm_example_size",
+          "lo": "<number within the declared range>",
+          "hi": "<number within the declared range, >= lo>",
+          "strength": "<weak | moderate | strong>",
+          "confidence": "<number in [0, 1]>",
+          "rationale": "<evidence for this action, or the expectation it tests>"
+        }
+      ],
+      "numeric_clamps": [
+        {
+          "target": "ExampleAlgorithm_example_limit",
+          "lo": "<number within the declared range>",
+          "hi": "<number within the declared range, >= lo>",
+          "confidence": "<number in [0, 1]>",
+          "rationale": "<evidence for this action, or the expectation it tests>"
+        }
+      ],
+      "boolean_prior_actions": [
+        {
+          "target": "ExampleAlgorithm_example_flag",
+          "p_true": "<number in [0, 1]>",
+          "strength": "<weak | moderate | strong>",
+          "confidence": "<number in [0, 1]>",
+          "rationale": "<evidence for this action, or the expectation it tests>"
+        }
+      ],
+      "parameter_refinement_summary": "<summary of the parameter actions for this cluster, including the expectation any action tests and what the cards show about expectations in the continuity records>",
+      "confidence": "<number in [0, 1]>"
+    }
+  }
+}

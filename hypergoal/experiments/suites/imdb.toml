@@ -1,0 +1,76 @@
+schema_version = "v1"
+
+[suite]
+name = "imdb"
+seeds = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+
+[approaches.no-hyperpriors]
+example = "imdb_experiment_no_hyperpriors"
+profile = "benchmark-15m"
+
+[approaches.heuristic]
+example = "imdb_experiment_hyperpriors_heuristic"
+profile = "benchmark-15m"
+
+[approaches.hierarchical]
+example = "imdb_experiment_hyperpriors_hierarchical"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "imdb_experiment_hyperpriors_hierarchical_nemotron"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-glm]
+example = "imdb_experiment_hyperpriors_hierarchical_glm"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.rules]
+example = "imdb_experiment_hyperpriors_rules"
+profile = "benchmark-15m"
+
+[approaches.rules-online]
+example = "imdb_experiment_hyperpriors_rules_online"
+profile = "benchmark-15m"
+
+[approaches.hierarchical-redacted]
+example = "imdb_experiment_hyperpriors_hierarchical_redacted"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted-nemotron]
+example = "imdb_experiment_hyperpriors_hierarchical_redacted_nemotron"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-no-verdicts]
+example = "imdb_experiment_hyperpriors_hierarchical_no_verdicts"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-no-verdicts-nemotron]
+example = "imdb_experiment_hyperpriors_hierarchical_no_verdicts_nemotron"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-no-params]
+example = "imdb_experiment_hyperpriors_hierarchical_no_params"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-no-params-nemotron]
+example = "imdb_experiment_hyperpriors_hierarchical_no_params_nemotron"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-no-memory]
+example = "imdb_experiment_hyperpriors_hierarchical_no_memory"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-no-memory-nemotron]
+example = "imdb_experiment_hyperpriors_hierarchical_no_memory_nemotron"
+profile = "benchmark-15m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]

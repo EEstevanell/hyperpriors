@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.runtime.action_ontology",
+  "title": "Hyperpriors Runtime Action Ontology",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "actions",
+    "runtime_owned_fields",
+    "shared_invariants",
+    "composition_notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "hyperpriors.runtime.action_ontology.v1"
+    },
+    "actions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/ActionType"
+      }
+    },
+    "runtime_owned_fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "shared_invariants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    },
+    "composition_notes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RuleLine"
+      }
+    }
+  },
+  "$defs": {
+    "RuleLine": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ActionType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "required_fields",
+        "field_types",
+        "field_descriptions",
+        "example"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "field_types": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "field_descriptions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "example": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

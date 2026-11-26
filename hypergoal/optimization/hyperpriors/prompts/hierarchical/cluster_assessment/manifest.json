@@ -1,0 +1,103 @@
+{
+  "prompt_id": "hyperpriors.hierarchical",
+  "strategy": "hierarchical",
+  "version": "cluster_assessment",
+  "required_vars": [
+    "generation_number",
+    "problem_family",
+    "input_type_names",
+    "output_type_name",
+    "objective_names",
+    "objective_directions",
+    "dataset_num_rows",
+    "dataset_description",
+    "budgets_text",
+    "prior_memories_text",
+    "cluster_cards_text",
+    "coarse_search_state_text",
+    "compute_environment_text",
+    "search_budget_text",
+    "hierarchical_contract_output_rules",
+    "hierarchical_contract_binding_rules",
+    "hierarchical_contract_unknown_handling",
+    "hierarchical_contract_forbidden_assumptions",
+    "response_contract_allowed_top_level_keys",
+    "response_contract_expected_json"
+  ],
+  "optional_vars": [
+    "response_contract_field_descriptions",
+    "response_contract_forbidden_keys",
+    "response_contract_line_grammar"
+  ],
+  "shared_system_fragments": [
+    "hierarchical_pge_mechanics"
+  ],
+  "artifact_encoder_compatibility": {
+    "budgets": [
+      "json_v1",
+      "toons"
+    ],
+    "evidence": [
+      "json_v1",
+      "toons"
+    ]
+  },
+  "response_contract": {
+    "schema_filename": "hierarchical_cluster_assessment.schema.json",
+    "schema_id": "hyperpriors.hierarchical_cluster_assessment",
+    "json_only": true,
+    "allowed_top_level_keys": [
+      "reasoning",
+      "focused_clusters",
+      "exploratory_clusters",
+      "excluded_clusters",
+      "cluster_assessment_summary",
+      "confidence"
+    ],
+    "field_descriptions": {
+      "reasoning": "Working analysis before committing to routing decisions. Identify clusters with the strongest evidence signal, whether trajectories are progressing or stalling, and routing priorities. Written before focused_clusters and excluded_clusters.",
+      "focused_clusters": "Focused clusters with cluster-local priority ratios and rationales.",
+      "exploratory_clusters": "Exploratory clusters with plain-language rationales. Runtime assigns a fixed algorithm_quota=2 and parameter_quota=0 to each exploratory cluster, and emitted order matters if runtime trims overflow.",
+      "excluded_clusters": "Excluded clusters with plain-language rationales.",
+      "cluster_assessment_summary": "Generation-level routing summary reused by downstream stages.",
+      "confidence": "Overall confidence in the Stage-1 routing decision."
+    },
+    "forbidden_keys": [
+      "actions",
+      "run_id",
+      "generation",
+      "schema_version"
+    ],
+    "line_grammar": [],
+    "task_instructions": [
+      "Perform cluster routing only; do not emit algorithm or parameter actions.",
+      "Use only cluster IDs from the provided inventory. If you omit a known cluster, runtime will treat it as excluded.",
+      "Each focused cluster receives at least one algorithm action; each exploratory entry then costs algorithm_quota=2 and parameter_quota=0, in emitted order.",
+      "Return reasoning as the first top-level key, followed by focused_clusters, exploratory_clusters, excluded_clusters, cluster_assessment_summary, and confidence only."
+    ],
+    "expected_json_output": {
+      "reasoning": "<your analysis of the cluster cards>",
+      "focused_clusters": [
+        {
+          "cluster_id": "<cluster_id copied from a card header>",
+          "priority_ratio": "<number in [0, 1]; focused ratios are renormalized to sum to 1>",
+          "rationale": "<evidence for focusing this cluster>"
+        }
+      ],
+      "exploratory_clusters": [
+        {
+          "cluster_id": "<cluster_id copied from a card header>",
+          "rationale": "<why a bounded probe of this cluster is informative>"
+        }
+      ],
+      "excluded_clusters": [
+        {
+          "cluster_id": "<cluster_id copied from a card header>",
+          "rationale": "<why this cluster gets no intervention this generation>"
+        }
+      ],
+      "cluster_assessment_summary": "<routing summary reused by later stages>",
+      "confidence": "<number in [0, 1]>"
+    }
+  }
+}

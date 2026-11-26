@@ -1,0 +1,33 @@
+schema_version = "v1"
+
+[suite]
+name = "sst2-combined"
+seeds = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+
+[approaches.no-hyperpriors]
+example = "sst2_combined_experiment_no_hyperpriors"
+profile = "text-classification-combined"
+
+[approaches.heuristic]
+example = "sst2_combined_experiment_hyperpriors_heuristic"
+profile = "text-classification-combined"
+
+[approaches.hierarchical]
+example = "sst2_combined_experiment_hyperpriors_hierarchical"
+profile = "text-classification-combined-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "sst2_combined_experiment_hyperpriors_hierarchical_nemotron"
+profile = "text-classification-combined-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-glm]
+example = "sst2_combined_experiment_hyperpriors_hierarchical_glm"
+profile = "text-classification-combined-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted]
+example = "sst2_combined_experiment_hyperpriors_hierarchical_redacted"
+profile = "text-classification-combined-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]

@@ -1,0 +1,657 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.action_envelope",
+  "title": "Hyperpriors ActionEnvelope (Production; handle-only targets)",
+  "description": "Executable action envelope used by the context-aware strategy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "actions",
+    "constraints",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Schema identifier for production action envelopes.",
+      "type": "string",
+      "const": "hyperpriors.action_envelope"
+    },
+    "run_id": {
+      "description": "Run identifier copied from request context.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "generation": {
+      "description": "Generation number copied from request context.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "actions": {
+      "description": "Action list to apply for this generation.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Action"
+      }
+    },
+    "constraints": {
+      "description": "Constraint list to enforce while sampling.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Constraint"
+      }
+    },
+    "notes": {
+      "description": "Optional compact diagnostics note.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    }
+  },
+  "$defs": {
+    "StringId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "Reusable bounded string identifier."
+    },
+    "Strength": {
+      "type": "string",
+      "enum": ["weak", "moderate", "strong"],
+      "description": "Semantic action strength chosen by the strategy."
+    },
+    "Confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Audit-only confidence metadata."
+    },
+    "Rationale": {
+      "type": ["string", "null"],
+      "maxLength": 1200,
+      "description": "Optional compact rationale for the action."
+    },
+    "PreferCategorical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "option_idx",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "PreferCategorical",
+          "description": "Schema discriminator for this object variant."
+        },
+        "chunk_id": {
+          "$ref": "#/$defs/StringId",
+          "description": "Chunk identifier for the affected search-space region."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "option_idx": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Categorical option index."
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for increasing probability mass."
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "description": "Audit-only confidence in the categorical preference."
+        },
+        "rationale": {
+          "$ref": "#/$defs/Rationale",
+          "description": "Optional compact rationale for the categorical preference."
+        }
+      },
+      "description": "Action that increases probability mass for one categorical option."
+    },
+    "AvoidCategorical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "option_idx",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "AvoidCategorical",
+          "description": "Schema discriminator for this object variant."
+        },
+        "chunk_id": {
+          "$ref": "#/$defs/StringId",
+          "description": "Chunk identifier for the affected search-space region."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "option_idx": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Categorical option index."
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for decreasing probability mass."
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "description": "Audit-only confidence in the categorical avoidance."
+        },
+        "rationale": {
+          "$ref": "#/$defs/Rationale",
+          "description": "Optional compact rationale for the categorical avoidance."
+        }
+      },
+      "description": "Action that decreases probability mass for one categorical option."
+    },
+    "SetNumericPrior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "mean",
+        "dev",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "SetNumericPrior",
+          "description": "Schema discriminator for this object variant."
+        },
+        "chunk_id": {
+          "$ref": "#/$defs/StringId",
+          "description": "Chunk identifier for the affected search-space region."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "mean": {
+          "type": "number",
+          "description": "Prior mean value for numeric targets."
+        },
+        "dev": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Prior standard deviation for numeric targets."
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for applying the numeric prior."
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "description": "Audit-only confidence in the numeric prior."
+        },
+        "rationale": {
+          "$ref": "#/$defs/Rationale",
+          "description": "Optional compact rationale for the numeric prior."
+        }
+      },
+      "description": "Action that sets a numeric prior distribution."
+    },
+    "ClampNumeric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "min",
+        "max",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ClampNumeric",
+          "description": "Schema discriminator for this object variant."
+        },
+        "chunk_id": {
+          "$ref": "#/$defs/StringId",
+          "description": "Chunk identifier for the affected search-space region."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "min": {
+          "type": "number",
+          "description": "Lower numeric bound."
+        },
+        "max": {
+          "type": "number",
+          "description": "Upper numeric bound."
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "description": "Audit-only confidence in the numeric clamp."
+        },
+        "rationale": {
+          "$ref": "#/$defs/Rationale",
+          "description": "Optional compact rationale for the numeric clamp."
+        }
+      },
+      "description": "Action that clamps numeric sampling bounds."
+    },
+    "DiversifyNumericPrior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "min",
+        "max",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "DiversifyNumericPrior",
+          "description": "Schema discriminator for this object variant."
+        },
+        "chunk_id": {
+          "$ref": "#/$defs/StringId",
+          "description": "Chunk identifier for the affected search-space region."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "min": {
+          "type": "number",
+          "description": "Lower bound for the diversification interval."
+        },
+        "max": {
+          "type": "number",
+          "description": "Upper bound for the diversification interval."
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for the numeric diversification overlay."
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "description": "Audit-only confidence in the numeric diversification request."
+        },
+        "rationale": {
+          "$ref": "#/$defs/Rationale",
+          "description": "Optional compact rationale for the numeric diversification request."
+        }
+      },
+      "description": "Action that flattens numeric sampling across a bounded interval for one generation."
+    },
+    "SetBooleanPrior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "chunk_id",
+        "target",
+        "p_true",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "SetBooleanPrior",
+          "description": "Schema discriminator for this object variant."
+        },
+        "chunk_id": {
+          "$ref": "#/$defs/StringId",
+          "description": "Chunk identifier for the affected search-space region."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "p_true": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Target prior probability for boolean true."
+        },
+        "strength": {
+          "$ref": "#/$defs/Strength",
+          "description": "Semantic strength for applying the boolean prior."
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "description": "Audit-only confidence in the boolean prior."
+        },
+        "rationale": {
+          "$ref": "#/$defs/Rationale",
+          "description": "Optional compact rationale for the boolean prior."
+        }
+      },
+      "description": "Action that sets boolean prior probability."
+    },
+    "Action": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PreferCategorical"
+        },
+        {
+          "$ref": "#/$defs/AvoidCategorical"
+        },
+        {
+          "$ref": "#/$defs/SetNumericPrior"
+        },
+        {
+          "$ref": "#/$defs/ClampNumeric"
+        },
+        {
+          "$ref": "#/$defs/DiversifyNumericPrior"
+        },
+        {
+          "$ref": "#/$defs/SetBooleanPrior"
+        }
+      ],
+      "description": "Union of supported action objects."
+    },
+    "PredicateAst": {
+      "$ref": "#/$defs/PredicateNode",
+      "description": "Root predicate AST node reference."
+    },
+    "PredicateNode": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ChoiceInPredicate"
+        },
+        {
+          "$ref": "#/$defs/ValueLtPredicate"
+        },
+        {
+          "$ref": "#/$defs/ValueGtPredicate"
+        },
+        {
+          "$ref": "#/$defs/ValueInRangePredicate"
+        },
+        {
+          "$ref": "#/$defs/PipelineHasAlgorithmPredicate"
+        },
+        {
+          "$ref": "#/$defs/AndPredicate"
+        },
+        {
+          "$ref": "#/$defs/OrPredicate"
+        }
+      ],
+      "description": "Union of supported predicate-node types."
+    },
+    "ChoiceInPredicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "target",
+        "option_idx"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "const": "choice_in",
+          "description": "Predicate operator discriminator."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "option_idx": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "description": "Allowed categorical option indices."
+        }
+      },
+      "description": "Predicate checking categorical option membership."
+    },
+    "ValueLtPredicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "target",
+        "value"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "const": "value_lt",
+          "description": "Predicate operator discriminator."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "value": {
+          "type": "number",
+          "description": "Predicate comparison value."
+        }
+      },
+      "description": "Predicate checking value less-than threshold."
+    },
+    "ValueGtPredicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "target",
+        "value"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "const": "value_gt",
+          "description": "Predicate operator discriminator."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "value": {
+          "type": "number",
+          "description": "Predicate comparison value."
+        }
+      },
+      "description": "Predicate checking value greater-than threshold."
+    },
+    "ValueInRangePredicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "target",
+        "min",
+        "max"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "const": "value_in_range",
+          "description": "Predicate operator discriminator."
+        },
+        "target": {
+          "$ref": "#/$defs/StringId",
+          "description": "Handle of the target hyperparameter."
+        },
+        "min": {
+          "type": "number",
+          "description": "Lower numeric bound."
+        },
+        "max": {
+          "type": "number",
+          "description": "Upper numeric bound."
+        }
+      },
+      "description": "Predicate checking value inside closed range."
+    },
+    "PipelineHasAlgorithmPredicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "algorithm_fqcn"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "const": "pipeline_has_algorithm",
+          "description": "Predicate operator discriminator."
+        },
+        "algorithm_fqcn": {
+          "$ref": "#/$defs/StringId",
+          "description": "Fully-qualified algorithm class name."
+        }
+      },
+      "description": "Predicate checking algorithm presence in pipeline."
+    },
+    "AndPredicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "args"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "const": "and",
+          "description": "Predicate operator discriminator."
+        },
+        "args": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/PredicateNode"
+          },
+          "description": "Predicate argument list."
+        }
+      },
+      "description": "Logical conjunction over predicate nodes."
+    },
+    "OrPredicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "args"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "const": "or",
+          "description": "Predicate operator discriminator."
+        },
+        "args": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/PredicateNode"
+          },
+          "description": "Predicate argument list."
+        }
+      },
+      "description": "Logical disjunction over predicate nodes."
+    },
+    "Resample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "predicate_ast",
+        "max_retries"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Resample",
+          "description": "Schema discriminator for this object variant."
+        },
+        "predicate_ast": {
+          "$ref": "#/$defs/PredicateAst",
+          "description": "Predicate abstract syntax tree."
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum retries for resampling."
+        }
+      },
+      "description": "Constraint that triggers resampling when predicate matches."
+    },
+    "Reject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "predicate_ast"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Reject",
+          "description": "Schema discriminator for this object variant."
+        },
+        "predicate_ast": {
+          "$ref": "#/$defs/PredicateAst",
+          "description": "Predicate abstract syntax tree."
+        }
+      },
+      "description": "Constraint that rejects samples when predicate matches."
+    },
+    "Constraint": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Resample"
+        },
+        {
+          "$ref": "#/$defs/Reject"
+        }
+      ],
+      "description": "Union of supported constraint objects."
+    }
+  }
+}

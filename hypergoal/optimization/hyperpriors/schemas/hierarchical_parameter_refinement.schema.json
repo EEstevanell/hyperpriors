@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.hierarchical_parameter_refinement",
+  "title": "Hyperpriors Hierarchical Parameter Refinement Output",
+  "description": "Stage-3 parameter action payload for one focused hierarchical cluster.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasoning",
+    "categorical_actions",
+    "numeric_prior_actions",
+    "numeric_diversify_actions",
+    "numeric_clamps",
+    "boolean_prior_actions",
+    "parameter_refinement_summary",
+    "confidence"
+  ],
+  "properties": {
+    "reasoning": {
+      "description": "Working analysis before committing to parameter actions. Summarize which eligible algorithms need intervention and which parameter targets have the clearest evidence direction. Written before the decision fields.",
+      "type": "string",
+      "minLength": 1
+    },
+    "categorical_actions": {
+      "description": "Categorical parameter actions for eligible algorithms only.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CategoricalParameterAction"
+      }
+    },
+    "numeric_prior_actions": {
+      "description": "Soft numeric prior actions for eligible algorithms only.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NumericPriorAction"
+      }
+    },
+    "numeric_diversify_actions": {
+      "description": "One-generation numeric diversification actions for eligible algorithms only.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NumericDiversifyAction"
+      }
+    },
+    "numeric_clamps": {
+      "description": "Hard numeric clamp actions for eligible algorithms only.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ClampNumericAction"
+      }
+    },
+    "boolean_prior_actions": {
+      "description": "Soft boolean prior actions for eligible algorithms only.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/BooleanPriorAction"
+      }
+    },
+    "parameter_refinement_summary": {
+      "description": "Cluster-local summary reused by generation memory.",
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence": {
+      "description": "Overall confidence in the Stage-3 parameter refinement decision.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "$defs": {
+    "CategoricalParameterAction": {
+      "description": "One categorical parameter action identified by target plus option_label.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "option_label",
+        "intent",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "target": {
+          "description": "Canonical categorical parameter handle.",
+          "type": "string",
+          "minLength": 1
+        },
+        "option_label": {
+          "description": "Human-readable option label resolved by runtime against the target-local catalog.",
+          "type": "string",
+          "minLength": 1
+        },
+        "intent": {
+          "description": "Whether the model wants to prefer or avoid the option.",
+          "type": "string",
+          "enum": [
+            "prefer",
+            "avoid"
+          ]
+        },
+        "strength": {
+          "$ref": "#/$defs/SemanticStrength",
+          "description": "Semantic strength for the categorical parameter action."
+        },
+        "confidence": {
+          "description": "Confidence in the categorical parameter action.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Plain-language rationale for the categorical parameter action.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    },
+    "NumericPriorAction": {
+      "description": "A soft numeric prior over one numeric parameter handle.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "mean",
+        "dev",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "target": {
+          "description": "Canonical numeric parameter handle.",
+          "type": "string",
+          "minLength": 1
+        },
+        "mean": {
+          "description": "Suggested mean for the parameter prior.",
+          "type": "number"
+        },
+        "dev": {
+          "description": "Suggested standard deviation for the parameter prior.",
+          "type": "number",
+          "minimum": 0.0
+        },
+        "strength": {
+          "$ref": "#/$defs/SemanticStrength",
+          "description": "Semantic strength for the numeric prior action."
+        },
+        "confidence": {
+          "description": "Confidence in the numeric prior action.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Plain-language rationale for the numeric prior action.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    },
+    "ClampNumericAction": {
+      "description": "A hard numeric clamp over one numeric parameter handle.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "lo",
+        "hi",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "target": {
+          "description": "Canonical numeric parameter handle.",
+          "type": "string",
+          "minLength": 1
+        },
+        "lo": {
+          "description": "Lower bound for the numeric clamp.",
+          "type": "number"
+        },
+        "hi": {
+          "description": "Upper bound for the numeric clamp.",
+          "type": "number"
+        },
+        "confidence": {
+          "description": "Confidence in the numeric clamp action.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Plain-language rationale for the numeric clamp action.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    },
+    "NumericDiversifyAction": {
+      "description": "A one-generation numeric diversification action that flattens sampling across [lo, hi].",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "lo",
+        "hi",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "target": {
+          "description": "Canonical numeric parameter handle.",
+          "type": "string",
+          "minLength": 1
+        },
+        "lo": {
+          "description": "Lower bound for the diversification interval.",
+          "type": "number"
+        },
+        "hi": {
+          "description": "Upper bound for the diversification interval.",
+          "type": "number"
+        },
+        "strength": {
+          "$ref": "#/$defs/SemanticStrength",
+          "description": "Semantic strength for the numeric diversification action."
+        },
+        "confidence": {
+          "description": "Confidence in the numeric diversification action.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Plain-language rationale for the numeric diversification action.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    },
+    "BooleanPriorAction": {
+      "description": "A soft boolean prior over one boolean parameter handle.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "p_true",
+        "strength",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "target": {
+          "description": "Canonical boolean parameter handle.",
+          "type": "string",
+          "minLength": 1
+        },
+        "p_true": {
+          "description": "Desired probability of sampling true.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "strength": {
+          "$ref": "#/$defs/SemanticStrength",
+          "description": "Semantic strength for the boolean prior action."
+        },
+        "confidence": {
+          "description": "Confidence in the boolean prior action.",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "rationale": {
+          "description": "Plain-language rationale for the boolean prior action.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    },
+    "SemanticStrength": {
+      "description": "Semantic strength level used by the runtime to realize parameter actions.",
+      "type": "string",
+      "enum": [
+        "weak",
+        "moderate",
+        "strong"
+      ]
+    }
+  }
+}

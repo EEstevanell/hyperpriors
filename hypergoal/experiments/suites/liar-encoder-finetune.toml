@@ -1,0 +1,33 @@
+schema_version = "v1"
+
+[suite]
+name = "liar-encoder-finetune"
+seeds = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+
+[approaches.no-hyperpriors]
+example = "liar_encoder_finetune_experiment_no_hyperpriors"
+profile = "text-classification-encoder-finetune-liar"
+
+[approaches.heuristic]
+example = "liar_encoder_finetune_experiment_hyperpriors_heuristic"
+profile = "text-classification-encoder-finetune-liar"
+
+[approaches.hierarchical]
+example = "liar_encoder_finetune_experiment_hyperpriors_hierarchical"
+profile = "text-classification-encoder-finetune-liar-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "liar_encoder_finetune_experiment_hyperpriors_hierarchical_nemotron"
+profile = "text-classification-encoder-finetune-liar-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-glm]
+example = "liar_encoder_finetune_experiment_hyperpriors_hierarchical_glm"
+profile = "text-classification-encoder-finetune-liar-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted]
+example = "liar_encoder_finetune_experiment_hyperpriors_hierarchical_redacted"
+profile = "text-classification-encoder-finetune-liar-llm"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]

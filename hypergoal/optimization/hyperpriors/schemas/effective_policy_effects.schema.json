@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hyperpriors.effective_policy_effects",
+  "title": "Hyperpriors Effective Policy Effects",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "created_at_utc",
+    "strategy",
+    "touched_targets",
+    "effects"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "hyperpriors.effective_policy_effects"
+    },
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "generation": { "type": "integer", "minimum": 0 },
+    "created_at_utc": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "strategy": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "touched_targets": { "type": "integer", "minimum": 0 },
+    "effects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/EffectivePolicyEffect" }
+    }
+  },
+  "$defs": {
+    "NullableNumber": {
+      "type": ["number", "null"]
+    },
+    "NullableInteger": {
+      "type": ["integer", "null"]
+    },
+    "NullableString": {
+      "type": ["string", "null"],
+      "maxLength": 1200
+    },
+    "NullableSummary": {
+      "type": ["object", "null"],
+      "additionalProperties": { "type": "number" }
+    },
+    "EffectivePolicyEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chunk_id",
+        "target",
+        "effect_kind",
+        "requested_strength",
+        "confidence",
+        "rationale",
+        "option_idx",
+        "option_label",
+        "base_probability",
+        "effective_probability",
+        "base_summary",
+        "effective_summary",
+        "odds_ratio_shift",
+        "equivalent_effect_shift",
+        "minimum_effect_target",
+        "minimum_effect_achieved",
+        "option_rank_before",
+        "option_rank_after"
+      ],
+      "properties": {
+        "chunk_id": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "effect_kind": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "requested_strength": {
+          "type": ["string", "null"],
+          "enum": ["weak", "moderate", "strong", null]
+        },
+        "confidence": { "$ref": "#/$defs/NullableNumber" },
+        "rationale": { "$ref": "#/$defs/NullableString" },
+        "option_idx": { "$ref": "#/$defs/NullableInteger" },
+        "option_label": { "$ref": "#/$defs/NullableString" },
+        "base_probability": { "$ref": "#/$defs/NullableNumber" },
+        "effective_probability": { "$ref": "#/$defs/NullableNumber" },
+        "base_summary": { "$ref": "#/$defs/NullableSummary" },
+        "effective_summary": { "$ref": "#/$defs/NullableSummary" },
+        "odds_ratio_shift": { "$ref": "#/$defs/NullableNumber" },
+        "equivalent_effect_shift": { "$ref": "#/$defs/NullableNumber" },
+        "minimum_effect_target": { "$ref": "#/$defs/NullableNumber" },
+        "minimum_effect_achieved": { "type": ["boolean", "null"] },
+        "option_rank_before": { "$ref": "#/$defs/NullableInteger" },
+        "option_rank_after": { "$ref": "#/$defs/NullableInteger" }
+      }
+    }
+  }
+}

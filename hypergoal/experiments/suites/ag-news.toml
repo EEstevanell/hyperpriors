@@ -1,0 +1,46 @@
+schema_version = "v1"
+
+[suite]
+name = "ag-news"
+seeds = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+
+[approaches.no-hyperpriors]
+example = "ag_news_experiment_no_hyperpriors"
+profile = "benchmark-30m"
+
+[approaches.heuristic]
+example = "ag_news_experiment_hyperpriors_heuristic"
+profile = "benchmark-30m"
+
+[approaches.hierarchical]
+example = "ag_news_experiment_hyperpriors_hierarchical"
+profile = "benchmark-30m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-nemotron]
+example = "ag_news_experiment_hyperpriors_hierarchical_nemotron"
+profile = "benchmark-30m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-glm]
+example = "ag_news_experiment_hyperpriors_hierarchical_glm"
+profile = "benchmark-30m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted]
+example = "ag_news_experiment_hyperpriors_hierarchical_redacted"
+profile = "benchmark-30m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.hierarchical-redacted-nemotron]
+example = "ag_news_experiment_hyperpriors_hierarchical_redacted_nemotron"
+profile = "benchmark-30m"
+required_env = ["FIREWORKS_API_KEY_A", "FIREWORKS_API_KEY_B"]
+
+[approaches.rules]
+example = "ag_news_experiment_hyperpriors_rules"
+profile = "benchmark-30m"
+
+[approaches.rules-online]
+example = "ag_news_experiment_hyperpriors_rules_online"
+profile = "benchmark-30m"
